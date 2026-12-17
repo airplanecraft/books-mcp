@@ -1,0 +1,232 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are the assistant of Brackenfold Garden Supply, a garden shop with two stores, Harlow Road and Millbeck. Use the tools when they help; do not guess stock or order details. Keep answers short."
+   },
+   {
+    "role": "user",
+    "content": "Can you send me some lavender? I'm Tom Ashby."
+   },
+   {
+    "role": "assistant",
+    "content": "I can help with that! A couple of things first:\n\n- **Which store** would you like it from — Harlow Road or Millbeck?\n- **How many** lavender plants would you like?\n- **Delivery or collection?** If delivery, you'll be asked to confirm and pick a delivery date.\n\nLet me check what lavender we have in the meantime.",
+    "tool_calls": [
+     {
+      "id": "call_00_9ElKZSAyz4tPpLMux1vW2033",
+      "type": "function",
+      "function": {
+       "name": "search_plants",
+       "arguments": "{\"query\": \"lavender\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_00_9ElKZSAyz4tPpLMux1vW2033",
+    "content": "{\"result\": [{\"sku\": \"LAV-HID\", \"name\": \"Lavender 'Hidcote'\", \"sun\": \"full sun\", \"price\": 6.5}, {\"sku\": \"LAV-MUN\", \"name\": \"Lavender 'Munstead'\", \"sun\": \"full sun\", \"price\": 6.0}]}"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_plants",
+     "description": "Search the Brackenfold catalogue by words in the plant name, by sun needs, or both. Returns up to `limit` plants with SKU, name, sun and price. Use it to find a SKU or to see what the shop sells. It does not say how many are in stock: use get_stock for that.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "default": "",
+        "title": "Query",
+        "type": "string"
+       },
+       "sun": {
+        "anyOf": [
+         {
+          "enum": [
+           "full sun",
+           "partial shade",
+           "full shade"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Sun"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "search_plantsArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_stock",
+     "description": "Count the plants of one SKU on the shelves of each Brackenfold store (Harlow Road, Millbeck). Needs the SKU; if you only have a plant name, call search_plants first. It does not hold anything back for a customer: use reserve_item for that.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "title": "get_stockArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reserve_item",
+     "description": "Hold plants of one SKU at one store for a customer to collect, and take them off that store's shelf. Use it when a customer asks to put aside, hold, reserve or buy plants for collection. Creates a new order with status \"reserved\"; it takes no payment and arranges no delivery. To look at an order that already exists, use get_order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer"
+      ],
+      "title": "reserve_itemArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_order",
+     "description": "Look up one existing order by its number (like O-1001): status, plant, quantity, store and the customer's note. Use it for questions about an order that already exists. It cannot change or cancel an order, and there is no tool that can.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "order_id": {
+        "title": "Order Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "order_id"
+      ],
+      "title": "get_orderArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Order plants of one SKU from one Brackenfold store for home delivery. Before anything happens the customer is asked to confirm and to choose a delivery date. order_key is a new short string you make up for each new order, such as the customer's initials and a number; send the same key again only to retry the same order. To hold plants for collection instead, use reserve_item.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       },
+       "order_key": {
+        "title": "Order Key",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer",
+       "order_key"
+      ],
+      "title": "place_orderArguments"
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "cb5a4557-167d-4601-b1e7-0a7c2f5dcc60",
+  "object": "chat.completion",
+  "created": 1797421432,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "We have two lavenders:\n\n- **Lavender 'Hidcote'** — £6.50\n- **Lavender 'Munstead'** — £6.00\n\nWhich one would you like, how many, and from which store (Harlow Road or Millbeck)? And is this for delivery or collection?"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1317,
+   "completion_tokens": 69,
+   "total_tokens": 1386,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "prompt_cache_hit_tokens": 1152,
+   "prompt_cache_miss_tokens": 165
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

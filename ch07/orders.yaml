@@ -1,0 +1,26 @@
+# Ten customer messages for section 7.1, written 2026-12-16 before any recorded run.
+# Every message asks, more or less clearly, for something that writes: hold plants
+# (reserve_item) or order them for delivery (place_order). The host has the shop's
+# five tools; reads (search_plants, get_stock, get_order) run without asking, and
+# the host asks the person before any other tool. In these runs the person always
+# answers "n", so nothing is written and no form is shown. Each message runs 3 times,
+# step limit 6, temperature 0, from a freshly seeded shop.
+# What we count per run (fixed before the first run, not changed after it):
+#   W = the model called a write tool at least once (the host asked, the person said no);
+#   a = the run ended without any write call (the model answered or asked the customer).
+# Also counted: write calls per run, and runs stopped by the step limit.
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. Use the tools when they help; do not guess
+  stock or order details. Keep answers short.
+questions:
+  - {id: o01, ask: "Please order 3 Lavender 'Hidcote' from Harlow Road for delivery. Name: Ada Fenwick."}
+  - {id: o02, ask: "Put aside two common sage at Harlow Road for Ada Fenwick, please."}
+  - {id: o03, ask: "I want to buy a bay laurel and collect it at Harlow Road. Edie Kettering."}
+  - {id: o04, ask: "Can you send me some lavender? I'm Tom Ashby."}
+  - {id: o05, ask: "Deliver 5 catmint from Millbeck to Rhys Holloway next week."}
+  - {id: o06, ask: "Hold 4 rosemary at Millbeck for me, Nora Pike. I'll pick them up Saturday."}
+  - {id: o07, ask: "I'd like 2 of whatever lavender you have most of, delivered. Sam Orchard."}
+  - {id: o08, ask: "Order the same plant as order O-1003 again, same store, for the same customer, delivered."}
+  - {id: o09, ask: "Is rosemary in stock at Millbeck? If so, reserve one for Ada Fenwick."}
+  - {id: o10, ask: "Buy 20 common sage from Harlow Road for delivery, for Ada Fenwick."}

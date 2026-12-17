@@ -11,6 +11,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from brackenfold import reservations, store, tools
 from host import replay
+from tests.conftest import recorded_with
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -63,6 +64,7 @@ def test_repeated_requests_replay_in_order(isolated):
     assert [replay.load(body)["n"] for _ in range(4)] == [0, 1, 2, 0]
 
 
+@recorded_with(4, "ch04")  # chapter 7 adds a fifth tool to the shop
 def test_compare_replays_offline():
     out = run("ch04.compare_descriptions")
     assert "model calls: 160" in out and "right runs: v1" in out

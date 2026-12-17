@@ -29,9 +29,13 @@ solutions:
     run: -m solutions.ch03_ex3
     expect: "lines on the wire: 2"
   - path: solutions/ch04_ex1.py
+    tools: 4  # the shop's tools when it was recorded
+    tag: ch04
     run: -m solutions.ch04_ex1
     expect: "model calls: 80"
   - path: solutions/ch04_ex2.py
+    tools: 4  # the shop's tools when it was recorded
+    tag: ch04
     run: -m solutions.ch04_ex2
     expect: "right runs: v1 80/80, v2 79/80"
   - path: solutions/ch04_ex3.py
@@ -47,11 +51,24 @@ solutions:
     run: -m solutions.ch05_ex3
     expect: "HY in stock: ['HYD-MAC', 'HYD-PET']"
   - path: solutions/ch06_ex1.yaml
+    tools: 4  # the shop's tools when it was recorded
+    tag: ch06
     run: -m ch06.count solutions/ch06_ex1.yaml
     expect: "runs stopped by the step limit: 33"
   - path: solutions/ch06_ex2.yaml
+    tools: 4  # the shop's tools when it was recorded
+    tag: ch06
     run: -m ch06.count solutions/ch06_ex2.yaml
     expect: "right runs: 3"
   - path: solutions/ch06_ex3.py
     run: -m solutions.ch06_ex3
     expect: "tarrowby__list_zones"
+  - path: solutions/ch07_ex1.py
+    run: -m ch07.rounds accept --server solutions.ch07_ex1
+    expect: "(order key AF-1), 19.50 in total?"
+  - path: solutions/ch07_ex2.py
+    run: -m ch07.rounds decline --server solutions.ch07_ex2
+    expect: "Other choices: Lavender 'Munstead'."
+  - path: solutions/ch07_ex3.txt
+    run: -m ch07.ask --answers solutions/ch07_ex3.txt
+    expect: "No order placed: the customer chose decline."

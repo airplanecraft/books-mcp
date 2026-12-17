@@ -10,21 +10,23 @@ from pathlib import Path
 import yaml
 from mcp.server import MCPServer
 
-from brackenfold import links, prompts, reservations, resources, tools
+from brackenfold import links, orders, prompts, reservations, resources, tools
 
 DESCRIPTIONS = Path(__file__).resolve().parent / "descriptions.yaml"
 
 
 def build(descriptions: Path = DESCRIPTIONS) -> MCPServer:
-    """The server with the four tools, the care notes and the seasonal plan."""
+    """The server with its tools (five from chapter 7), the care notes and the seasonal plan."""
     text = yaml.safe_load(descriptions.read_text(encoding="utf-8"))
     # The SDK keeps the first tool registered under a name: chapter 5's search_plants
     # (with links) goes first, so tools.register() adds only get_stock and the order
     # of the tool list stays as in chapter 4.
-    mcp = MCPServer("brackenfold", warn_on_duplicate_tools=False)
+    mcp = MCPServer("brackenfold", warn_on_duplicate_tools=False,
+                    request_state_security=orders.state_security())
     links.register(mcp, text)
     tools.register(mcp, text)
     reservations.register(mcp, text)
+    orders.register(mcp)  # chapter 7: place_order asks the customer
     resources.register(mcp)
     prompts.register(mcp)
     return mcp
