@@ -11,6 +11,7 @@ from pathlib import Path
 
 import yaml
 from mcp.server import MCPServer
+from mcp.server.mcpserver import RequestStateSecurity
 
 from brackenfold import (baskets, exports, links, orders, prompts, reservations,
                          resources, store, tools)
@@ -18,14 +19,15 @@ from brackenfold import (baskets, exports, links, orders, prompts, reservations,
 DESCRIPTIONS = Path(__file__).resolve().parent / "descriptions.yaml"
 
 
-def build(descriptions: Path = DESCRIPTIONS) -> MCPServer:
+def build(descriptions: Path = DESCRIPTIONS,
+          security: RequestStateSecurity | None = None) -> MCPServer:
     """The server with its tools (eight from chapter 8), the care notes and the seasonal plan."""
     text = yaml.safe_load(descriptions.read_text(encoding="utf-8"))
     # The SDK keeps the first tool registered under a name: chapter 5's search_plants
     # (with links) goes first, so tools.register() adds only get_stock and the order
     # of the tool list stays as in chapter 4.
     mcp = MCPServer("brackenfold", warn_on_duplicate_tools=False,
-                    request_state_security=orders.state_security(),
+                    request_state_security=security or orders.state_security(),
                     lifespan=store.lifespan)  # chapter 8: one database for the server's life
     links.register(mcp, text)
     tools.register(mcp, text)
@@ -33,6 +35,7 @@ def build(descriptions: Path = DESCRIPTIONS) -> MCPServer:
     orders.register(mcp)  # chapter 7: place_order asks the customer
     baskets.register(mcp)  # chapter 8: a basket handle
     exports.register(mcp)  # chapter 8: progress and cancelling
+    # chapter 9: brackenfold/http.py runs this same server over HTTP
     resources.register(mcp)
     prompts.register(mcp)
     return mcp

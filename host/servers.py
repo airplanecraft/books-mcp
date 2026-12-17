@@ -11,8 +11,10 @@ from mcp.types import Tool
 from host.adapter import result_text, to_model_tool
 
 
-def stdio(module: str) -> StdioServerParameters:
-    """A server of this repository, started as `python -m module`."""
+def stdio(module: str) -> StdioServerParameters | str:
+    """A server of this repository, started as `python -m module`; a URL goes to Client as it is."""
+    if module.startswith("http"):  # chapter 9: a server already running over HTTP
+        return module
     return StdioServerParameters(command=sys.executable, args=["-m", module])
 
 

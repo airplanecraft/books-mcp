@@ -1,0 +1,4 @@
+# Exercise 9.1: one more row for the "errors" case of ch09/probe.sh, the right tool name in capitals.
+bad name-case $V SEARCH_PLANTS $V
+# Recorded at tag ch09 (2026-12-16):
+# name-case       HTTP/1.1 400 Bad Request {"jsonrpc":"2.0","id":1,"error":{"code":-32020,"message":"mcp-name header does not match the request body's 'name' parameter"}}
