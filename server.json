@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.your-username/brackenfold",
+  "description": "Plant search, stock and orders for Brackenfold Garden Supply (fictional).",
+  "version": "2026.12",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "brackenfold-mcp",
+      "version": "2026.12",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

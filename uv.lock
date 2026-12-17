@@ -34,9 +34,9 @@ wheels = [
 ]
 
 [[package]]
-name = "books-mcp"
+name = "brackenfold-mcp"
 version = "2026.12"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },

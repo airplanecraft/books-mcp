@@ -2,6 +2,7 @@
 Book: Chapter 4, section 4.1
 Run: python -m ch04.try_tools
 """
+import os
 import sqlite3
 import sys
 from collections.abc import AsyncIterator, Iterator
@@ -13,7 +14,7 @@ from mcp.server import MCPServer
 
 from brackenfold import seed
 
-DB = Path(__file__).resolve().parent.parent / ".state" / "store.db"
+DB = Path(os.environ.get("BRACKENFOLD_DB", Path(__file__).resolve().parent.parent / ".state" / "store.db"))
 
 
 # region: connect

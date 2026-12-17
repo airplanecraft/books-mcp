@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "garden": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "/absolute/path/brackenfold_mcp-2026.12-py3-none-any.whl", "brackenfold-mcp"]
+    }
+  }
+}
