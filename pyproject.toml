@@ -1,0 +1,24 @@
+[project]
+name = "books-mcp"
+version = "2026.12"
+description = "Brackenfold Garden Supply (fictional): an MCP server, a second server and a host, from MCP, Step by Step"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+  "mcp==2.3.0",
+  "httpx==0.29.0",
+  "uvicorn==0.57.0",
+  "pyjwt[crypto]==2.15.1",
+  "pyyaml==6.0.5",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
+testpaths = ["tests"]

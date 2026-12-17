@@ -1,0 +1,65 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "In one sentence: why does lavender like sun?"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "count_stock",
+     "description": "Count how many plants of one kind the shop has in stock.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "plant"
+      ],
+      "properties": {
+       "plant": {
+        "type": "string",
+        "description": "Plant name, e.g. lavender"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "cbded5ff-ef7e-4c2f-bf2f-1bba5535d8a7",
+  "object": "chat.completion",
+  "created": 1797400339,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Lavender thrives in full sun because its Mediterranean origins adapted it to bright, dry conditions, and sunlight helps prevent the moisture-related root rot and fungal issues it's prone to."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 293,
+   "completion_tokens": 36,
+   "total_tokens": 329,
+   "prompt_tokens_details": {
+    "cached_tokens": 128
+   },
+   "prompt_cache_hit_tokens": 128,
+   "prompt_cache_miss_tokens": 165
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

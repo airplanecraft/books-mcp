@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "In one sentence: what does a garden shop sell?"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  }
+ },
+ "response": {
+  "id": "0e90a855-081b-4c7d-aab0-4a33588c33c2",
+  "object": "chat.completion",
+  "created": 1797400327,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "A garden shop sells plants, seeds, soil, and gardening tools and supplies."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15,
+   "completion_tokens": 16,
+   "total_tokens": 31,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 15
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

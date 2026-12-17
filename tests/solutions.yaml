@@ -1,0 +1,12 @@
+# Reference answers to the exercises (books/rules/exercises.md). Each chapter adds its own
+# entries when it is written: path of the solution file, and the command that checks it offline.
+solutions:
+  - path: solutions/ch01_ex1.py
+    run: -m solutions.ch01_ex1
+    expect: "I can only count seed packets, not live plants"
+  - path: solutions/ch01_ex2.py
+    run: -m solutions.ch01_ex2
+    expect: "ran price_of -> 7.0"
+  - path: solutions/ch01_ex3.py
+    run: -m pytest -q -p no:cacheprovider solutions/ch01_ex3.py
+    expect: "1 passed"

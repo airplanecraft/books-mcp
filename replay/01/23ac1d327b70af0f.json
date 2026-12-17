@@ -1,0 +1,65 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "How many lavender plants do you have in stock?"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "count_stock",
+     "description": "Count seed packets of one kind in stock. Never use it for live plants.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "plant"
+      ],
+      "properties": {
+       "plant": {
+        "type": "string",
+        "description": "Plant name, e.g. lavender"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "ded1ff06-ff15-4c98-96af-6b98cc6a2425",
+  "object": "chat.completion",
+  "created": 1797400378,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I can only count seed packets, not live plants, so I can't tell you how many lavender plants are in stock. Would you like me to check the lavender seed packet count instead?"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 296,
+   "completion_tokens": 38,
+   "total_tokens": 334,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 296
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

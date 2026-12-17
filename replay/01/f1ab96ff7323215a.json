@@ -1,0 +1,84 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "How many lavender plants do you have in stock?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_00_KEUZ0cCkHNiDM8nFwJnp8503",
+      "type": "function",
+      "function": {
+       "name": "count_stock",
+       "arguments": "{\"plant\": \"lavender\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_00_KEUZ0cCkHNiDM8nFwJnp8503",
+    "content": "14"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "count_stock",
+     "description": "Count how many plants of one kind the shop has in stock.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "plant"
+      ],
+      "properties": {
+       "plant": {
+        "type": "string",
+        "description": "Plant name, e.g. lavender"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "867cc90a-68a0-4bb6-b00e-39cb5282c95a",
+  "object": "chat.completion",
+  "created": 1797400337,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "We currently have **14 lavender plants** in stock."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 345,
+   "completion_tokens": 11,
+   "total_tokens": 356,
+   "prompt_tokens_details": {
+    "cached_tokens": 128
+   },
+   "prompt_cache_hit_tokens": 128,
+   "prompt_cache_miss_tokens": 217
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

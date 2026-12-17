@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "How many lavender plants do you have in stock?"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "count_stock",
+     "description": "Count how many plants of one kind the shop has in stock.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "plant"
+      ],
+      "properties": {
+       "plant": {
+        "type": "string",
+        "description": "Plant name, e.g. lavender"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "a02898c9-c6e8-4456-8c2f-f3314cf55393",
+  "object": "chat.completion",
+  "created": 1797400335,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_00_KEUZ0cCkHNiDM8nFwJnp8503",
+       "type": "function",
+       "function": {
+        "name": "count_stock",
+        "arguments": "{\"plant\": \"lavender\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 293,
+   "completion_tokens": 39,
+   "total_tokens": 332,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 293
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}
