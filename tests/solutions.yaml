@@ -10,3 +10,15 @@ solutions:
   - path: solutions/ch01_ex3.py
     run: -m pytest -q -p no:cacheprovider solutions/ch01_ex3.py
     expect: "1 passed"
+  - path: solutions/ch02_ex1.py
+    run: -m ch02.talk_raw envelope --server solutions.ch02_ex1
+    expect: '"limit":{"default":1,"title":"Limit","type":"integer"}'
+  - path: solutions/ch02_ex2.py
+    run: -m solutions.ch02_ex2
+    expect: '"code":-32601,"message":"Method not found","data":"tools/delete"'
+  - path: solutions/ch02_ex3.py
+    run: -m solutions.ch02_ex3
+    expect: "missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"
+  - path: solutions/ch02_ex4.py
+    run: -m ch02.talk_raw envelope --server solutions.ch02_ex4
+    expect: "Lavender 'Munstead'"
