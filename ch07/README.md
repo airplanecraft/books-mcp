@@ -18,4 +18,4 @@ Key output (recorded): `round 2 again: Already placed: order key AF-1 is order O
 
 Exercises: `solutions/ch07_ex1.py`, `solutions/ch07_ex2.py`, `solutions/ch07_ex3.txt`; checked by `uv run pytest -q tests/test_solutions.py tests/test_ch07.py`.
 
-For the revised examples in the English edition, select `mcp-en-20261217-r1` and run `uv run pytest -q tests/test_ch07.py`. The original chapter tag reproduces the recorded runs.
+For the revised examples in the English edition, select `mcp-en-20261217-r2` and run `uv run pytest -q tests/test_ch07.py`. The original chapter tag reproduces the recorded runs.

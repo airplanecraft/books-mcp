@@ -3,7 +3,6 @@ Book: Chapter 7, section 7.7
 Run: python -m pytest -q tests/test_ch07.py
 """
 import asyncio
-import datetime
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -36,8 +35,7 @@ async def session(said) -> list[str]:
         return seen + [done.content[0].text, await toolbox.call("get_stock", {"sku": "LAV-HID"})]
 
 
-def test_ask_first_form_and_replay(tmp_path, monkeypatch):
-    monkeypatch.setattr(store, "DB", tmp_path / "store.db")
+def test_ask_first_form_and_replay(shop_db):
     no, yes, replayed, stock = asyncio.run(session(iter(["n", "y", "accept", "2026-12-22"])))
     assert no == "The person said no; the tool did not run."
     assert yes.startswith('{"result": "Order O-1009 placed: 3 x LAV-HID')
@@ -45,7 +43,7 @@ def test_ask_first_form_and_replay(tmp_path, monkeypatch):
 
 
 def checkout(day="2026-12-22", **changes):
-    answer = AcceptedElicitation(data=orders.Delivery(deliver_on=datetime.date.fromisoformat(day)))
+    answer = AcceptedElicitation(data=orders.Delivery(deliver_on=day))
     return orders.place_order(**(ARGS | changes), answer=answer)
 
 
@@ -58,16 +56,14 @@ def counts():
 
 @pytest.mark.parametrize("change", [{"quantity": 1}, {"sku": "ROS-OFF"}, {"customer": "Edie"},
                                     {"store": "Millbeck"}, {"day": "2026-12-23"}])
-def test_changed_checkout_is_a_conflict(tmp_path, monkeypatch, change):
-    monkeypatch.setattr(store, "DB", tmp_path / "shop.db")
+def test_changed_checkout_is_a_conflict(shop_db, change):
     checkout()
     with pytest.raises(ToolError, match="Order key conflict"):
         checkout(**change)
     assert counts() == (5, 9)
 
 
-def test_failed_checkout_can_be_retried(tmp_path, monkeypatch):
-    monkeypatch.setattr(store, "DB", tmp_path / "shop.db")
+def test_failed_checkout_can_be_retried(shop_db):
     with store.connect() as db:
         db.execute("""CREATE TRIGGER fail_delivery BEFORE UPDATE OF status ON orders
                       BEGIN SELECT RAISE(ABORT, 'cannot finish delivery'); END""")
@@ -80,8 +76,7 @@ def test_failed_checkout_can_be_retried(tmp_path, monkeypatch):
     assert counts() == (5, 9)
 
 
-def test_two_simultaneous_retries_on_first_use(tmp_path, monkeypatch):
-    monkeypatch.setattr(store, "DB", tmp_path / "shop.db")
+def test_two_simultaneous_retries_on_first_use(shop_db):
     both_ready = Barrier(2)
 
     def order():
@@ -89,15 +84,14 @@ def test_two_simultaneous_retries_on_first_use(tmp_path, monkeypatch):
         return checkout()
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = [pool.submit(order) for _ in range(2)]
-        results = sorted(f.result() for f in futures)
+        first, second = pool.submit(order), pool.submit(order)
+        results = sorted((first.result(), second.result()))
     assert results[0] == "Already placed: order key AF-1 is order O-1009."
     assert results[1].startswith("Order O-1009 placed")
     assert counts() == (5, 9)
 
 
-def test_upgrade_existing_keys_and_refuse_an_unfinished_receipt(tmp_path, monkeypatch):
-    monkeypatch.setattr(store, "DB", tmp_path / "shop.db")
+def test_upgrade_existing_keys_and_refuse_an_unfinished_receipt(shop_db):
     checkout()
     with store.connect() as db:
         db.execute("ALTER TABLE order_keys DROP COLUMN digest")

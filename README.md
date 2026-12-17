@@ -63,7 +63,7 @@ Environment variables the code reads (put them in front of a command, or in `.en
 
 `git checkout chNN` gives the repository as it is at the **end** of chapter NN. To run a chapter as the book shows it, check out its tag first: later chapters add tools, so the tool list on the latest commit differs from the one an early chapter recorded.
 
-For the revised English listings and offline regression cases, select `mcp-en-20261217-r1`. Run `uv run pytest -q tests/test_ch06.py tests/test_ch07.py` there. The original chapter tags reproduce their recorded model requests.
+For the revised English listings and offline regression cases, select `mcp-en-20261217-r2`. Run `uv run pytest -q tests/test_ch06.py tests/test_ch07.py` there. The original chapter tags reproduce their recorded model requests.
 
 ## Replaying the first example
 
