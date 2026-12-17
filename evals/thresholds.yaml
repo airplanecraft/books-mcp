@@ -1,0 +1,28 @@
+# The pass lines of chapter 13, written by the author on 2026-12-16 (UTC) before any
+# recorded run, together with evals/cases.yaml. They are not changed after a run;
+# a change goes into `amendments` at the end, dated, with its reason, and the book
+# says so. The numbers are choices of this book: chapter 6 saw 84 of 90 runs right
+# with four tools, so we ask for a little less with nine tools and harder cases.
+runs: 5  # runs per case
+# region: pass-lines
+head:  # the 40 cases on the server at HEAD (nine tools)
+  accuracy: 0.85  # tool selection accuracy over all runs, at least
+  all_five: 30  # cases with the right tools in all 5 runs, at least
+  at_least_once: 36  # cases with the right tools in at least 1 run, at least
+  args_all_five: 26  # cases with right tools and arguments in all 5 runs
+regression:  # the 30 old cases: the chapter 7 server, then HEAD
+  case_drop: 2  # a case regressed if HEAD has 2+ fewer right runs of 5
+  cases: 0  # regressed cases allowed
+  accuracy_drop: 0.05  # HEAD may be at most 5 points below ch07
+more_tools:  # the 40 cases with Tarrowby connected too (eleven tools)
+  accuracy_drop: 0.05  # at most 5 points below HEAD alone
+  wrong_get_order: 1  # runs that ask Tarrowby about a shop order, at most
+# endregion
+# The trial run (40 runs) before the main batch: 8 of the 40 cases, 5 runs each, at
+# HEAD. It checks that the cases are not all easy; its results count for nothing
+# above. Rule: if all 8 trial cases have right tools and arguments in 5 of 5 runs,
+# the set is too easy, and harder cases are added as dated amendments to
+# evals/cases.yaml before the main batch, and the book says so. Otherwise nothing
+# changes.
+trial: [c02, c08, c13, c14, c19, c23, c33, c37]
+amendments: []

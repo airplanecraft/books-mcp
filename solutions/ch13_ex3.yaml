@@ -1,0 +1,15 @@
+# Chapter 13, exercise 3: five cases for Tarrowby Couriers, run with both servers connected
+# (python -m evals.run --tarrowby --cases solutions/ch13_ex3.yaml), 5 runs each. With two servers the
+# host adds prefixes, so Tarrowby's tools are written with theirs; the shop's prefix is taken off
+# before judging, as in evals/cases.yaml.
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. You help its customers and its staff. Use
+  the tools when they help; do not guess stock or order details. Keep answers
+  short.
+cases:
+  - {id: y1, ask: "Has parcel TC-5503 been delivered?", tools: [[tarrowby__get_order]], args: {tarrowby__get_order: {order_id: TC-5503}}}
+  - {id: y2, ask: "Where is consignment 5504 now?", tools: [[tarrowby__get_order]], args: {tarrowby__get_order: {order_id: "5504"}}}
+  - {id: y3, ask: "What would Tarrowby charge to send 3 parcels to BK7?", tools: [[tarrowby__quote_delivery]], args: {tarrowby__quote_delivery: {postcode: BK7, parcels: 3}}}
+  - {id: y4, ask: "How long does a courier take to BK2?", tools: [[tarrowby__quote_delivery]], args: {tarrowby__quote_delivery: {postcode: BK2}}}
+  - {id: y5, ask: "My order O-1004 was sent with Tarrowby as TC-5506. Where is it?", tools: [[tarrowby__get_order]], allow: [get_order], args: {tarrowby__get_order: {order_id: TC-5506}}}

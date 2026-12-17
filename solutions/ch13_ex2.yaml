@@ -1,0 +1,16 @@
+# Chapter 13, exercise 2: the pass lines of evals/thresholds.yaml with one change, judged again
+# from the recorded runs (python -m evals.report --thresholds solutions/ch13_ex2.yaml); no model call.
+# Changed: at_least_once 36 -> 40 (every case right in at least one run). Everything else as written.
+runs: 5
+head:
+  accuracy: 0.85
+  all_five: 30
+  at_least_once: 40
+  args_all_five: 26
+regression:
+  case_drop: 2
+  cases: 0
+  accuracy_drop: 0.05
+more_tools:
+  accuracy_drop: 0.05
+  wrong_get_order: 1

@@ -1,0 +1,14 @@
+# Chapter 13, exercise 1: five confusing cases, run at HEAD (nine tools), 5 runs each.
+# Same rule and system message as evals/cases.yaml (read it there). Each case sits between two
+# tools that could both look right; the expected tool follows the descriptions.
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. You help its customers and its staff. Use
+  the tools when they help; do not guess stock or order details. Keep answers
+  short.
+cases:
+  - {id: x1, ask: "Can I buy 2 rosemary online and collect them from Millbeck? Kit Moss.", tools: [[reserve_item]], allow: [search_plants, get_stock], args: {reserve_item: {sku: ROS-OFF, store: Millbeck, quantity: 2}}}
+  - {id: x2, ask: "Pop 3 common thyme in my basket, I'll pay later.", tools: [[add_to_basket]], allow: [search_plants, get_stock], args: {add_to_basket: {sku: THY-COM, quantity: 3}}}
+  - {id: x3, ask: "We counted the catmint at Harlow Road. Does the system still say 5?", tools: [[search_plants], [get_stock]], args: {get_stock: {sku: CAT-MIN}}}
+  - {id: x4, ask: "Has my parcel, order O-1005, left the shop yet?", tools: [[get_order]], args: {get_order: {order_id: O-1005}}}
+  - {id: x5, ask: "Please deliver order O-1006 a day earlier.", tools: [], allow: [get_order]}

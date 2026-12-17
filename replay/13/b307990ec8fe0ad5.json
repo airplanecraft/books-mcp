@@ -1,0 +1,380 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are the assistant of Brackenfold Garden Supply, a garden shop with two stores, Harlow Road and Millbeck. You help its customers and its staff. Use the tools when they help; do not guess stock or order details. Keep answers short."
+   },
+   {
+    "role": "user",
+    "content": "Send 6 Strawberry 'Elsanta' plants from Harlow Road to Rhys Owen's house."
+   },
+   {
+    "role": "assistant",
+    "content": "I'll look up the strawberry plants first.",
+    "tool_calls": [
+     {
+      "id": "call_00_lZ2rRXU72tyEXVQ4jkwH2943",
+      "type": "function",
+      "function": {
+       "name": "search_plants",
+       "arguments": "{\"query\": \"Strawberry Elsanta\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_00_lZ2rRXU72tyEXVQ4jkwH2943",
+    "content": "{\"result\": []}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_00_cqmOfqT9mJzTmHwL8zxD7270",
+      "type": "function",
+      "function": {
+       "name": "search_plants",
+       "arguments": "{\"query\": \"strawberry\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_00_cqmOfqT9mJzTmHwL8zxD7270",
+    "content": "{\"result\": [{\"sku\": \"STR-ELS\", \"name\": \"Strawberry 'Elsanta'\", \"sun\": \"full sun\", \"price\": 2.5}]}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_00_DPDfgCoMD17IhXQEFdCJ4408",
+      "type": "function",
+      "function": {
+       "name": "get_stock",
+       "arguments": "{\"sku\": \"STR-ELS\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_00_DPDfgCoMD17IhXQEFdCJ4408",
+    "content": "{\"sku\": \"STR-ELS\", \"name\": \"Strawberry 'Elsanta'\", \"units\": {\"Harlow Road\": 20, \"Millbeck\": 20}}"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_plants",
+     "description": "Search the Brackenfold catalogue by words in the plant name, by sun needs, or both. Returns up to `limit` plants with SKU, name, sun and price. Use it to find a SKU or to see what the shop sells. It does not say how many are in stock: use get_stock for that.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "default": "",
+        "title": "Query",
+        "type": "string"
+       },
+       "sun": {
+        "anyOf": [
+         {
+          "enum": [
+           "full sun",
+           "partial shade",
+           "full shade"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Sun"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "search_plantsArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_stock",
+     "description": "Count the plants of one SKU on the shelves of each Brackenfold store (Harlow Road, Millbeck). Needs the SKU; if you only have a plant name, call search_plants first. It does not hold anything back for a customer: use reserve_item for that.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "title": "get_stockArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reserve_item",
+     "description": "Hold plants of one SKU at one store for a customer to collect, and take them off that store's shelf. Use it when a customer asks to put aside, hold, reserve or buy plants for collection. Creates a new order with status \"reserved\"; it takes no payment and arranges no delivery. To look at an order that already exists, use get_order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer"
+      ],
+      "title": "reserve_itemArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_order",
+     "description": "Look up one existing order by its number (like O-1001): status, plant, quantity, store and the customer's note. Use it for questions about an order that already exists. It cannot change or cancel an order, and there is no tool that can.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "order_id": {
+        "title": "Order Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "order_id"
+      ],
+      "title": "get_orderArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Order plants of one SKU from one Brackenfold store for home delivery. Before anything happens the customer is asked to confirm and to choose a delivery date. order_key is a new short string you make up for each new order, such as the customer's initials and a number; send the same key again only to retry the same order. To hold plants for collection instead, use reserve_item.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       },
+       "order_key": {
+        "title": "Order Key",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer",
+       "order_key"
+      ],
+      "title": "place_orderArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "add_to_basket",
+     "description": "Add plants to a customer's basket. Leave basket_id out to start a new basket; the result gives its basket_id. Pass that basket_id to every later call for the same basket. Baskets expire 24 hours after their last change.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "basket_id": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Basket Id"
+       }
+      },
+      "required": [
+       "sku",
+       "quantity"
+      ],
+      "title": "add_to_basketArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "view_basket",
+     "description": "Show what is in a basket, by the basket_id that add_to_basket returned.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "basket_id": {
+        "title": "Basket Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "basket_id"
+      ],
+      "title": "view_basketArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "export_orders",
+     "description": "Write every order of the shop to a CSV file on the server. Slow: about one second per order.",
+     "parameters": {
+      "type": "object",
+      "properties": {},
+      "title": "export_ordersArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "update_stock",
+     "description": "Set how many units of one plant (by SKU) are on the shelf in one Brackenfold store, after a delivery or a count.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "title": "Store",
+        "type": "string"
+       },
+       "units": {
+        "title": "Units",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "units"
+      ],
+      "title": "update_stockArguments"
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "c35cb4b2-b366-440f-9d59-b580f4575867",
+  "object": "chat.completion",
+  "created": 1797448353,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Harlow Road has 20 in stock, so 6 is fine. I'll start the delivery order — you'll be asked to confirm and pick a delivery date before it goes through.",
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_00_B5lIrzz9BsQXAkpBsMqL1632",
+       "type": "function",
+       "function": {
+        "name": "place_order",
+        "arguments": "{\"sku\": \"STR-ELS\", \"store\": \"Harlow Road\", \"quantity\": 6, \"customer\": \"Rhys Owen\", \"order_key\": \"RO-ELS-1\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1803,
+   "completion_tokens": 149,
+   "total_tokens": 1952,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "prompt_cache_hit_tokens": 1664,
+   "prompt_cache_miss_tokens": 139
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}
