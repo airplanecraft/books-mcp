@@ -22,3 +22,9 @@ solutions:
   - path: solutions/ch02_ex4.py
     run: -m ch02.talk_raw envelope --server solutions.ch02_ex4
     expect: "Lavender 'Munstead'"
+  - path: solutions/ch03_ex1.py
+    run: -m solutions.ch03_ex1
+    expect: "tools capability: list_changed=True"
+  - path: solutions/ch03_ex3.py
+    run: -m solutions.ch03_ex3
+    expect: "lines on the wire: 2"
