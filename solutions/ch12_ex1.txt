@@ -1,0 +1,15 @@
+# Exercise 12.1: drop "if you only have a plant name, call search_plants first" from
+# get_stock's description, in a copy, and run chapter 12's tests against the copy.
+# Recorded at tag ch12, 2026-12-17 (lines copied from the run; the time is not shown).
+
+cp brackenfold/descriptions.yaml .state/descriptions.yaml
+# edit .state/descriptions.yaml: get_stock's second sentence becomes "Needs the SKU."
+BRACKENFOLD_DESCRIPTIONS=.state/descriptions.yaml uv run pytest -q --tb=short tests/test_ch12.py
+
+# Three lines of what it printed:
+E   AssertionError: get_stock lost 'search_plants first'
+FAILED tests/test_ch12.py::test_contract[asyncio] - AssertionError: get_stock...
+1 failed, 2 passed in (time)
+
+# The contract test fails; the snapshot test passes, because the snapshot holds
+# call results, and a description is not part of any result. The host test passes too.

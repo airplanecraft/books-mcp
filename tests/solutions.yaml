@@ -85,3 +85,11 @@ solutions:
     tag: ch08
     run: -m ch08.carry solutions/ch08_ex3.yaml
     expect: "x1  "
+  - path: solutions/ch12_ex2.py
+    run: -m pytest -q -p no:cacheprovider solutions/ch12_ex2.py
+    expect: "1 passed"
+  - path: solutions/ch12_ex3.yaml
+    env: {HTTP_CASES: solutions/ch12_ex3.yaml}  # the test reads these cases instead
+    run: -m pytest -q -p no:cacheprovider tests/test_ch12_eras.py -k http
+    expect: "2 passed"
+  # solutions/ch12_ex1.txt is a command and its output (a description changed in a copy).

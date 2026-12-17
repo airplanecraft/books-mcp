@@ -1,0 +1,52 @@
+{
+  "get_stock": {
+    "content": [
+      {
+        "text": "{\n  \"sku\": \"LAV-HID\",\n  \"name\": \"Lavender 'Hidcote'\",\n  \"units\": {\n    \"Harlow Road\": 8,\n    \"Millbeck\": 2\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "resultType": "complete",
+    "structuredContent": {
+      "name": "Lavender 'Hidcote'",
+      "sku": "LAV-HID",
+      "units": {
+        "Harlow Road": 8,
+        "Millbeck": 2
+      }
+    }
+  },
+  "place_order": {
+    "brackenfold.orders:ask_to_confirm": {
+      "method": "elicitation/create",
+      "params": {
+        "message": "Order 1 x LAV-HID from Millbeck for alice (order key SN-1)? Choose a delivery date.",
+        "mode": "form",
+        "requestedSchema": {
+          "properties": {
+            "deliver_on": {
+              "format": "date",
+              "title": "Deliver On",
+              "type": "string"
+            }
+          },
+          "required": [
+            "deliver_on"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "unknown_sku": {
+    "content": [
+      {
+        "text": "Error executing tool get_stock: No plant with SKU 'NOPE'. Use search_plants to find SKUs.",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "resultType": "complete"
+  }
+}

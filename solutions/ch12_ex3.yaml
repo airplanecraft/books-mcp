@@ -1,0 +1,9 @@
+# Exercise 12.3: two more HTTP cases, in a file of their own.
+# Run: HTTP_CASES=solutions/ch12_ex3.yaml uv run pytest -v tests/test_ch12_eras.py -k http
+cases:
+  - name: page-from-another-origin
+    headers: {Origin: "http://evil.example"}
+    status: 403
+  - name: wrong-host
+    headers: {Host: "evil.example:8765"}
+    status: 421

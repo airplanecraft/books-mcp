@@ -16,7 +16,9 @@ from mcp.server.mcpserver import RequestStateSecurity
 from brackenfold import (exports, links, orders, ownership, prompts,
                          resources, sanitize, staff, store, tools)
 
-DESCRIPTIONS = Path(__file__).resolve().parent / "descriptions.yaml"
+# chapter 12: BRACKENFOLD_DESCRIPTIONS=ch04/descriptions_v1.yaml turns the contract test red
+DESCRIPTIONS = Path(os.environ.get("BRACKENFOLD_DESCRIPTIONS",
+                                   Path(__file__).resolve().parent / "descriptions.yaml"))
 
 
 def build(descriptions: Path = DESCRIPTIONS,

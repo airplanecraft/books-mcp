@@ -21,6 +21,6 @@ def test_solution_runs_offline(entry):
         pytest.skip(f"recorded at tag {entry['tag']}; git checkout {entry['tag']}")
     assert (REPO / entry["path"]).exists()
     command = [sys.executable, *entry["run"].split()]
-    done = subprocess.run(command, cwd=REPO, env={"OFFLINE": "1", "PATH": ""}, capture_output=True, text=True)
+    done = subprocess.run(command, cwd=REPO, env={"OFFLINE": "1", "PATH": "", **entry.get("env", {})}, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     assert entry.get("expect", "") in done.stdout

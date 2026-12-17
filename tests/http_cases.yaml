@@ -1,0 +1,35 @@
+# HTTP requests a 2026-07-28 server must answer the same way for every client
+# (section 12.5). Each case starts from one tools/list POST with matching headers;
+# a header set to null is left out. status: the HTTP status; code: the JSON-RPC
+# error code in the body; session: the answer carries an Mcp-Session-Id header.
+cases:
+  - name: tools-list
+    status: 200
+  - name: get
+    verb: GET
+    status: 405
+  - name: method-header-differs
+    headers: {Mcp-Method: tools/call}
+    status: 400
+    code: -32020
+  - name: version-header-differs
+    headers: {MCP-Protocol-Version: "2099-01-01"}
+    status: 400
+    code: -32020
+  - name: unsupported-version
+    version: "2099-01-01"
+    status: 400
+    code: -32022
+  - name: no-such-method
+    method: plants/water
+    status: 404
+    code: -32601
+  - name: handshake-era-initialize
+    method: initialize
+    headers: {MCP-Protocol-Version: null, Mcp-Method: null}
+    params:
+      protocolVersion: "2025-11-25"
+      capabilities: {}
+      clientInfo: {name: test, version: "1"}
+    status: 200
+    session: true

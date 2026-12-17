@@ -1,0 +1,51 @@
+# What the shop's server promises every host (section 12.3): the nine tools, their
+# arguments, which are required, whether the tool only reads, and words the model
+# must keep finding in the description. Change this file on purpose, never by accident.
+tools:
+# region: two-tools
+  search_plants:
+    args: [query, sun, limit]
+    required: []
+    read_only: true
+    words: [SKU, get_stock]
+  get_stock:
+    args: [sku]
+    required: [sku]
+    read_only: true
+    words: [search_plants first, reserve_item]
+# endregion
+  reserve_item:
+    args: [sku, store, quantity, customer]
+    required: [sku, store, quantity, customer]
+    read_only: false
+    words: [reserved, get_order]
+  get_order:
+    args: [order_id]
+    required: [order_id]
+    read_only: true
+    words: [O-1001, cannot change]
+  place_order:
+    args: [sku, store, quantity, customer, order_key]
+    required: [sku, store, quantity, customer, order_key]
+    read_only: false
+    words: [confirm, order_key]
+  add_to_basket:
+    args: [sku, quantity, basket_id]
+    required: [sku, quantity]
+    read_only: false
+    words: [basket_id]
+  view_basket:
+    args: [basket_id]
+    required: [basket_id]
+    read_only: true
+    words: [basket_id]
+  export_orders:
+    args: []
+    required: []
+    read_only: false
+    words: [CSV]
+  update_stock:
+    args: [sku, store, units]
+    required: [sku, store, units]
+    read_only: false
+    words: [SKU]

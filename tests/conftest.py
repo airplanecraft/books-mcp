@@ -20,6 +20,11 @@ def isolated(tmp_path, monkeypatch):
     return tmp_path
 
 
+@pytest.fixture
+def shop_db(tmp_path, monkeypatch):  # chapter 12: a fresh fictional shop for one test
+    monkeypatch.setattr("brackenfold.store.DB", tmp_path / "store.db")
+
+
 def shop_tools() -> int:
     """How many tools the shop's server has on this commit (9 from chapter 10 on)."""
     from brackenfold import server
