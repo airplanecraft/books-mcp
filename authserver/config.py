@@ -15,6 +15,7 @@ ISSUER = "http://127.0.0.1:8790"
 CLIENTS = {"brackenfold-host": ["http://127.0.0.1:8799/callback"]}  # client ID -> redirect URIs
 SCOPES = ["catalog:read", "orders:write", "stock:write"]
 ROLES = {"alice": {"catalog:read", "orders:write"},  # a customer (fictional)
+         "bram": {"catalog:read", "orders:write"},  # another customer (fictional, chapter 11)
          "sam": set(SCOPES)}  # a member of staff (fictional)
 TTL = int(os.environ.get("AUTHSERVER_TTL", "600"))  # seconds a token lives
 

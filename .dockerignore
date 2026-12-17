@@ -1,0 +1,6 @@
+.venv
+.state
+.env
+.git
+replay
+**/__pycache__

@@ -1,0 +1,3 @@
+Exercise 11.4 (chapter 11): process memory budget.
+
+The recorded limit was 67108864 bytes (64 × 1024 × 1024). The container runtime configures the memory limit and the kernel enforces it. The Python package list only describes the dependencies.

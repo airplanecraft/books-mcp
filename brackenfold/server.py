@@ -13,8 +13,8 @@ import yaml
 from mcp.server import MCPServer
 from mcp.server.mcpserver import RequestStateSecurity
 
-from brackenfold import (baskets, exports, links, orders, prompts, reservations,
-                         resources, staff, store, tools)
+from brackenfold import (exports, links, orders, ownership, prompts,
+                         resources, sanitize, staff, store, tools)
 
 DESCRIPTIONS = Path(__file__).resolve().parent / "descriptions.yaml"
 
@@ -32,9 +32,9 @@ def build(descriptions: Path = DESCRIPTIONS,
                     **auth)  # chapter 10: token_verifier and auth (brackenfold/auth.py)
     links.register(mcp, text)
     tools.register(mcp, text)
-    reservations.register(mcp, text)
+    sanitize.register(mcp, text)  # chapter 11: chapter 4's order tools, get_order cleans
     orders.register(mcp)  # chapter 7: place_order asks the customer
-    baskets.register(mcp)  # chapter 8: a basket handle
+    ownership.register(mcp)
     exports.register(mcp)  # chapter 8: progress and cancelling
     # chapter 9: brackenfold/http.py runs this same server over HTTP
     staff.register(mcp)  # chapter 10: update_stock, for staff (brackenfold/scopes.py)
