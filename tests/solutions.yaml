@@ -46,3 +46,12 @@ solutions:
   - path: solutions/ch05_ex3.py
     run: -m solutions.ch05_ex3
     expect: "HY in stock: ['HYD-MAC', 'HYD-PET']"
+  - path: solutions/ch06_ex1.yaml
+    run: -m ch06.count solutions/ch06_ex1.yaml
+    expect: "runs stopped by the step limit: 33"
+  - path: solutions/ch06_ex2.yaml
+    run: -m ch06.count solutions/ch06_ex2.yaml
+    expect: "right runs: 3"
+  - path: solutions/ch06_ex3.py
+    run: -m solutions.ch06_ex3
+    expect: "tarrowby__list_zones"

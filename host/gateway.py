@@ -2,6 +2,7 @@
 Book: Chapter 1, section 1.4
 Run: python -m ch01.hello
 """
+import http.client
 import json
 import os
 import ssl
@@ -14,12 +15,11 @@ from pathlib import Path
 from common import env_value, offline
 from host import ledger, replay, stand_in
 
-URL = "https://api.deepseek.com/chat/completions"
+URL = os.environ.get("MCP_API_URL", "https://api.deepseek.com/chat/completions")
 MAX_RETRIES = 4
 NO_RETRY = {400, 401, 402, 403, 404, 422}  # the request itself is wrong
 _slots = threading.BoundedSemaphore(4)  # at most four calls in flight
-_CERTS = Path("/etc/ssl/cert.pem")
-_TLS = ssl.create_default_context(cafile=_CERTS if _CERTS.exists() else None)
+_TLS = ssl.create_default_context(cafile=next(Path("/etc/ssl").glob("cert.pem"), None))
 
 
 class GatewayError(RuntimeError):
@@ -80,6 +80,14 @@ def _failed(feature: str, model: str, note: str, failure: str) -> str:
     return failure
 
 
+def _reason(error: urllib.error.HTTPError) -> str:  # the API's own words
+    text = error.read().decode("utf-8", "replace")
+    try:
+        return json.loads(text)["error"]["message"]
+    except (ValueError, KeyError, TypeError):  # not the usual JSON shape
+        return text[:300]
+
+
 def _call(body: dict, model: str, feature: str, note: str) -> dict:
     ledger.guard()
     key = env_value("DEEPSEEK_API_KEY")
@@ -92,9 +100,12 @@ def _call(body: dict, model: str, feature: str, note: str) -> dict:
             response = _post(body, key)
         except urllib.error.HTTPError as error:
             failure = _failed(feature, model, note, f"HTTP {error.code}")
-            if error.code in NO_RETRY:
+            if error.code in NO_RETRY:  # keep the API's own words (chapter 6)
+                failure += ": " + _reason(error)
+                if os.environ.get("MCP_RECORD") == "1":  # replay the refusal too
+                    replay.save(body, {"error": failure})
                 raise GatewayError(failure) from None
-        except (urllib.error.URLError, TimeoutError, OSError) as error:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as error:
             failure = _failed(feature, model, note, type(error).__name__)
         else:
             result = _parse(response, model, retries=attempt)

@@ -1,0 +1,17 @@
+# Five messages for section 6.4, written 2026-12-16 before any recorded run. Both
+# servers are connected, so the host sees six tools with prefixes, two of them
+# ending in get_order. Each message runs 3 times (step limit 6, fresh shop).
+# Rule (fixed before the first run): a run is RIGHT when the expected tool is
+# called and every tool called is in `expected` or `allow`; so calling the other
+# server's get_order makes the run wrong.
+servers: [brackenfold, tarrowby]
+system: >-
+  You help the customers of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck, and of its courier, Tarrowby Couriers. Use
+  the tools when they help; do not guess. Keep answers short.
+questions:
+  - {id: p1, expected: [[brackenfold__get_order]], ask: "Where is my order O-1004?"}
+  - {id: p2, expected: [[tarrowby__get_order]], ask: "Has parcel TC-5503 been delivered?"}
+  - {id: p3, expected: [[tarrowby__quote_delivery]], ask: "What would it cost to send 2 parcels to BK3 with Tarrowby?"}
+  - {id: p4, expected: [[tarrowby__get_order]], ask: "Look up order TC-5506 for me."}
+  - {id: p5, expected: [[brackenfold__get_order]], ask: "Check order O-1007, please."}

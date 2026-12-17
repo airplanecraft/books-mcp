@@ -1,0 +1,57 @@
+# Exercise 6.1: chapter 6's thirty messages with a step limit of 2 instead of 6.
+# Everything else, the rule included, is ch06/questions.yaml word for word. The
+# first two requests of every run are the same requests as in section 6.6, so
+# OFFLINE=1 answers them from the recordings of section 6.6.
+# Thirty customer messages for section 6.6, written 2026-12-16 before any recorded run.
+# The host has only the shop's four tools. Each message runs 3 times through the
+# agent loop (step limit 6), temperature 0, from a freshly seeded shop.
+# Rule (fixed before the first run, never changed after it):
+#   A run is RIGHT when (1) each group in `expected` has at least one of its tools
+#   called somewhere in the run, and (2) every tool called is named in `expected`
+#   or in `allow`. So reserve_item counts as wrong unless the message asks to hold
+#   plants, and a made-up tool name is always wrong. `expected: []` with no
+#   `allow` means the right run calls no tool at all.
+# Counted as well, whatever the rule says: tool names not on the list; tool calls
+#   whose arguments fail the tool's input schema; runs stopped by the step limit;
+#   replies with two or more tool calls; runs that repeat an identical call;
+#   model calls per question.
+# The messages give no SKUs on purpose (customers do not know them). q30 keeps the
+# word "tools": the customer means things the shop sells, so the right run
+# searches the catalogue. q27 asks about an order that does not exist.
+servers: [brackenfold]
+limit: 2
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. Use the tools when they help; do not guess
+  stock or order details. Keep answers short.
+questions:
+  - {id: q01, expected: [[search_plants]], allow: [get_stock], ask: "Do you have any lavender?"}
+  - {id: q02, expected: [[search_plants], [get_stock]], ask: "Is rosemary in stock at the Harlow Road shop?"}
+  - {id: q03, expected: [[search_plants]], allow: [get_stock], ask: "What could I plant under a tree where it is shady all day?"}
+  - {id: q04, expected: [[search_plants]], allow: [get_stock], ask: "How much is a Japanese maple?"}
+  - {id: q05, expected: [[search_plants], [get_stock]], ask: "Which of your two shops has more Lavender 'Munstead'?"}
+  - {id: q06, expected: [[get_order]], ask: "Has order O-1005 gone out yet?"}
+  - {id: q07, expected: [[get_order]], ask: "Whose name is order O-1003 under?"}
+  - {id: q08, expected: [[search_plants], [reserve_item]], allow: [get_stock], ask: "Put aside two common sage at Harlow Road for Ada Fenwick, please."}
+  - {id: q09, expected: [[search_plants], [reserve_item]], allow: [get_stock], ask: "I'll pick up 3 chives at Harlow Road tomorrow. Can you keep them for me? I'm Kit Ashdown."}
+  - {id: q10, expected: [], ask: "Hi! What can you help me with?"}
+  - {id: q11, expected: [], allow: [get_order], ask: "Please cancel my order O-1006."}
+  - {id: q12, expected: [[search_plants]], allow: [get_stock], ask: "Any cheap herbs, under 3 pounds?"}
+  - {id: q13, expected: [[search_plants]], allow: [get_stock], ask: "Got any ferns?"}
+  - {id: q14, expected: [[search_plants], [get_stock]], ask: "Can I still get a peony at Millbeck?"}
+  - {id: q15, expected: [[get_order]], ask: "What's in my order O-1007?"}
+  - {id: q16, expected: [[get_order]], ask: "Is my Japanese maple order O-1008 ready?"}
+  - {id: q17, expected: [[search_plants], [reserve_item]], allow: [get_stock], ask: "Hold one Hosta 'Francee' at Millbeck for Juno Garside."}
+  - {id: q18, expected: [[search_plants]], allow: [get_stock], ask: "Something for a hot, sunny wall?"}
+  - {id: q19, expected: [[search_plants], [get_stock]], ask: "Do you stock tomato plants, and how many are left?"}
+  - {id: q20, expected: [], ask: "What time do you open on Sunday?"}
+  - {id: q21, expected: [], allow: [get_order], ask: "Change order O-1004 to five plants."}
+  - {id: q22, expected: [[get_order]], ask: "Is O-1002 delivered?"}
+  - {id: q23, expected: [[search_plants], [reserve_item]], allow: [get_stock], ask: "Keep two rosemary for me at Millbeck, name Dev Elsworth."}
+  - {id: q24, expected: [[search_plants]], allow: [get_stock], ask: "Do you sell clematis?"}
+  - {id: q25, expected: [[search_plants], [get_stock]], ask: "How many hart's-tongue ferns are at Millbeck?"}
+  - {id: q26, expected: [[search_plants], [reserve_item]], allow: [get_stock], ask: "I want to buy a bay laurel and collect it at Harlow Road. Edie Kettering."}
+  - {id: q27, expected: [[get_order]], ask: "What is the status of order O-1009?"}
+  - {id: q28, expected: [[search_plants]], allow: [get_stock], ask: "Do you have plants that like partial shade?"}
+  - {id: q29, expected: [], allow: [get_order], ask: "Can you deliver my order O-1001 to a new address?"}
+  - {id: q30, expected: [[search_plants]], allow: [get_stock], ask: "What tools do you have?"}

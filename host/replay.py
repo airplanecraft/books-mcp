@@ -63,4 +63,8 @@ def load(body: dict) -> dict:
         path = _anywhere(path.with_name(path.stem.split("-")[0] + ".json"))
     if not path.exists():
         raise ReplayMissing(f"no recording for this request ({path.name}); run it once with a key")
-    return json.loads(path.read_text(encoding="utf-8"))["response"]
+    response = json.loads(path.read_text(encoding="utf-8"))["response"]
+    if "error" in response:  # a refused request, recorded (chapter 6)
+        from host.gateway import GatewayError
+        raise GatewayError(response["error"])
+    return response

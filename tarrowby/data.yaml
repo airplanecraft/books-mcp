@@ -1,0 +1,22 @@
+# Tarrowby Couriers (fictional): delivery zones and consignments, all made up.
+# BK1 to BK9 are the book's own zone codes, not real postcodes.
+zones:
+  BK1: {fee: 4.50, days: 1}
+  BK2: {fee: 4.50, days: 1}
+  BK3: {fee: 5.50, days: 1}
+  BK4: {fee: 5.50, days: 2}
+  BK5: {fee: 6.50, days: 2}
+  BK6: {fee: 6.50, days: 2}
+  BK7: {fee: 7.50, days: 3}
+  BK8: {fee: 7.50, days: 3}
+  BK9: {fee: 9.00, days: 4}
+extra_parcel: 1.50
+consignments:
+  TC-5501: {status: delivered, zone: BK1, parcels: 1}
+  TC-5502: {status: delivered, zone: BK4, parcels: 2}
+  TC-5503: {status: out for delivery, zone: BK3, parcels: 1}
+  TC-5504: {status: at the depot, zone: BK7, parcels: 3}
+  TC-5505: {status: out for delivery, zone: BK2, parcels: 1}
+  TC-5506: {status: collected from sender, zone: BK9, parcels: 2}
+  TC-5507: {status: at the depot, zone: BK5, parcels: 1}
+  TC-5508: {status: delivered, zone: BK6, parcels: 4}

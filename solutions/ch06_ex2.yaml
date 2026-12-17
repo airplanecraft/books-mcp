@@ -1,0 +1,16 @@
+# Exercise 6.2: one more message for section 6.4, p6, a parcel number without
+# its TC- letters. Same servers, system message and rule; the five messages of
+# ch06/two_servers.yaml are left out so that only p6 calls the model.
+# Five messages for section 6.4, written 2026-12-16 before any recorded run. Both
+# servers are connected, so the host sees six tools with prefixes, two of them
+# ending in get_order. Each message runs 3 times (step limit 6, fresh shop).
+# Rule (fixed before the first run): a run is RIGHT when the expected tool is
+# called and every tool called is in `expected` or `allow`; so calling the other
+# server's get_order makes the run wrong.
+servers: [brackenfold, tarrowby]
+system: >-
+  You help the customers of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck, and of its courier, Tarrowby Couriers. Use
+  the tools when they help; do not guess. Keep answers short.
+questions:
+  - {id: p6, expected: [[tarrowby__get_order]], ask: "Where is my parcel 5503?"}
