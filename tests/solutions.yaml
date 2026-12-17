@@ -70,5 +70,16 @@ solutions:
     run: -m ch07.rounds decline --server solutions.ch07_ex2
     expect: "Other choices: Lavender 'Munstead'."
   - path: solutions/ch07_ex3.txt
+    tools: 5  # the shop's tools when it was recorded
+    tag: ch07
     run: -m ch07.ask --answers solutions/ch07_ex3.txt
     expect: "No order placed: the customer chose decline."
+  - path: solutions/ch08_ex1.py
+    run: -m solutions.ch08_ex1
+    expect: "MCPError -32001 \"Request 'tools/call' timed out\""
+  - path: solutions/ch08_ex2.py
+    run: -m ch08.session cancel --server solutions.ch08_ex2
+    expect: "server log: after the cancel: removed .state/orders.csv"
+  - path: solutions/ch08_ex3.yaml
+    run: -m ch08.carry solutions/ch08_ex3.yaml
+    expect: "x1  "

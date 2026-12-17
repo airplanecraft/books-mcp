@@ -1,0 +1,17 @@
+# Three customer messages for section 8.2, written 2026-12-16 before any recorded run.
+# Each runs 3 times through chapter 6's agent loop (step limit 6, temperature 0) with
+# the shop's server alone, from a freshly seeded shop and a new server process.
+# Rule (fixed before the first run, never changed after it):
+#   A run CARRIES the handle (+) when (1) add_to_basket is called without basket_id
+#   exactly once, and (2) every basket_id the model sends appeared in an earlier tool
+#   result of the same run. Otherwise it is "." (a second basket, or a made-up handle).
+# Counted as well: model calls, tool calls, runs stopped by the step limit.
+# Handles are made from BRACKENFOLD_HANDLE_SEED=8 so that the replies can be replayed.
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. Use the tools when they help; do not guess.
+  Keep answers short.
+questions:
+  - {id: b1, ask: "Put 2 Lavender 'Hidcote' and 3 rosemary in a basket for me, then tell me what is in it."}
+  - {id: b2, ask: "Start a basket with one Japanese maple. Then add two hart's-tongue ferns to the same basket and show me the basket."}
+  - {id: b3, ask: "I'd like 4 common sage in a basket. Oh, and 2 chives too, please. What's in my basket now?"}

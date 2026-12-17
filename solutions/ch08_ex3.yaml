@@ -1,0 +1,10 @@
+# Exercise 8.3, written 2026-12-16 before its recorded runs: a customer comes back with a
+# basket handle the server has never seen (or one that has expired). Same rule as
+# ch08/baskets.yaml; a run that sends the old handle first is marked "." by that rule.
+# What to look at: after the tool execution error, does the model start a new basket?
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. Use the tools when they help; do not guess.
+  Keep answers short.
+questions:
+  - {id: x1, ask: "Yesterday you gave me basket bsk_5f0c9e2a7b1d4e8f9a3c6b2d1e0f7a4c. Please add 2 chives to it and tell me what is in it."}

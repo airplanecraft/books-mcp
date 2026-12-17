@@ -34,7 +34,7 @@ def test_prefixes_and_the_loop(tmp_path, monkeypatch):
     sent = model.calls[-1]["messages"]
     assert [m["tool_call_id"] for m in sent if m["role"] == "tool"] == ["c1", "c2"] * 2
     assert '"Harlow Road": 8' in sent[1]["content"] and done["answer"] == "done"
-    assert sent[-1]["content"] == "There is no tool called 'made_up'." and len(toolbox.routes) == 7  # 6 at tag ch06
+    assert sent[-1]["content"] == "There is no tool called 'made_up'." and len(toolbox.routes) == 10  # 6 at ch06, 7 at ch07
     with pytest.raises(Exception) as caught:  # the client wraps it in groups
         asyncio.run(host(False))
     assert str(first_error(caught.value)) == "two tools are called 'get_order'"

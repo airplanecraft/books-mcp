@@ -21,7 +21,7 @@ def isolated(tmp_path, monkeypatch):
 
 
 def shop_tools() -> int:
-    """How many tools the shop's server has on this commit (5 from chapter 7 on)."""
+    """How many tools the shop's server has on this commit (5 at chapter 7, 8 from chapter 8 on)."""
     from brackenfold import server
     return len(asyncio.run(server.build().list_tools()))
 
