@@ -3,11 +3,14 @@ Book: Chapter 6, section 6.3
 Run: python -m pytest -q tests/test_ch06.py
 """
 import asyncio
+import json
 
 import pytest
 from mcp import Client
+from mcp.types import CallToolResult, TextContent
 
 from brackenfold import server as shop, store
+from host.adapter import RESULT_CHARS, result_text
 from host.loop import run_loop
 from host.servers import Toolbox, first_error
 from host.stand_in import FakeModel
@@ -37,5 +40,39 @@ def test_prefixes_and_the_loop(tmp_path, monkeypatch):
     assert sent[-1]["content"] == "There is no tool called 'made_up'." and len(toolbox.routes) == 12  # 6 at ch06, 11 at ch10
     with pytest.raises(Exception) as caught:  # the client wraps it in groups
         asyncio.run(host(False))
-    assert str(first_error(caught.value)) == "two tools are called 'get_order'"
+    assert str(first_error(caught.value)) == "tool 'get_order' listed by 'brackenfold' and 'tarrowby'"
 
+
+
+def test_model_facing_result_budget():
+    def render(text="", structured=None, failed=False):
+        return result_text(CallToolResult(content=[TextContent(type="text", text=text)],
+                                          structuredContent=structured, isError=failed))
+
+    exact = "猫" * RESULT_CHARS
+    assert render(exact) == exact
+    cut = render(exact, failed=True)
+    assert len(cut) == RESULT_CHARS and cut.startswith("The tool failed: ")
+    assert cut.endswith("[Text shortened by the host.]")
+
+    rows = [{"part": '"cable"', "description": "x" * 800}] * 10
+    for data in [rows, {"parts": rows}]:
+        raw = render(structured=data)
+        preview = json.loads(raw)
+        assert len(raw) <= RESULT_CHARS and preview["partial"] and preview["total"] == 10
+        assert 0 < len(preview["rows"]) < 10 and preview["rows"] == rows[:len(preview["rows"])]
+    assert json.loads(render(structured={"parts": [exact]}))["rows"] == []
+    assert "omitted_by_host" in json.loads(render(structured={"part": exact, "unit": "GBP"}))
+    assert render("duplicate", {"part": "hose"}) == '{"part": "hose"}'
+
+
+@pytest.mark.anyio
+async def test_collision_keeps_first_server_routes(shop_db):
+    box = Toolbox()
+    async with Client(shop.build()) as one, Client(courier.build()) as two:
+        await box.add("shop", one, prefix=False)
+        before = (dict(box.routes), list(box.model_tools), dict(box.clients))
+        with pytest.raises(ValueError, match="'shop' and 'courier'"):
+            await box.add("courier", two, prefix=False)
+        assert (box.routes, box.model_tools, box.clients) == before
+        assert '"Harlow Road": 8' in await box.call("get_stock", {"sku": "LAV-HID"})

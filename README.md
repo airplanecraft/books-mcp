@@ -2,11 +2,16 @@
 
 The code of the book *MCP, Step by Step: Build, secure, test, and ship a Model Context Protocol server, and the client that calls it, in Python*, edition 2026-12: **Brackenfold Garden Supply** (a fictional garden shop) and its MCP server, a second fictional server for **Tarrowby Couriers**, and a small host of our own that lets DeepSeek call both. Every listing in the book is a named region of a file in this repository.
 
-Repository: https://github.com/airplanecraft/books-mcp.git
+Clone the companion repository:
+
+```sh
+git clone https://github.com/airplanecraft/books-mcp.git
+cd books-mcp
+```
 
 License: MIT.
 
-> **Status: work in progress.** The chapters are being written in order; this file grows with them. So far the repository has the model gateway of chapter 1 (`common.py`, `host/`) and its offline tests.
+The fifteen chapters follow the shop from a stock lookup to an order shared with a courier. Each `chNN/README.md` identifies the files and commands for that chapter.
 
 ## What you need
 
@@ -22,7 +27,7 @@ License: MIT.
 | `common.py` | Reads one value from the environment or `.env`; the `OFFLINE` switch | 1 |
 | `host/` | Our own host: `gateway.py` (every model call), `ledger.py` (cost and the stop line), `stand_in.py` (the stand-in model), `replay.py` (offline replay); later the loop, the tool adapter and the confirmations | 1 |
 | `brackenfold/` | The shop's MCP server, growing chapter by chapter | 4 |
-| `tarrowby/` | The second MCP server | 6 |
+| `tarrowby/` | The courier MCP server | 6 |
 | `authserver/` | A demo issuer for chapter 10; do not deploy it | 10 |
 | `chNN/` | The demo scripts of chapter NN and its `README.md` | 1 |
 | `tests/` | Offline tests; `solutions.yaml` lists the reference answers that `test_solutions.py` runs | 1 |
@@ -58,26 +63,16 @@ Environment variables the code reads (put them in front of a command, or in `.en
 
 `git checkout chNN` gives the repository as it is at the **end** of chapter NN. To run a chapter as the book shows it, check out its tag first: later chapters add tools, so the tool list on the latest commit differs from the one an early chapter recorded.
 
-## Code rules (settled at K1, 2026-12-16)
+For the revised English listings and offline regression cases, select `mcp-en-20261217-r1`. Run `uv run pytest -q tests/test_ch06.py tests/test_ch07.py` there. The original chapter tags reproduce their recorded model requests.
 
-The repository is one application that grows chapter by chapter: two packages, `brackenfold/` (the shop's server) and `host/` (our own host), a second server `tarrowby/`, and a folder `chNN/` per chapter for its demo scripts. These rules keep the book and the code in step.
+## Replaying the first example
 
-1. **A region the book prints never changes.** Once a chapter quotes `# region: name` from a file, that region stays word for word the same in every later commit. Later chapters add new functions, regions or files and hook them up where the server is assembled.
-2. **Every recorded run starts from a script in `chNN/`**, and that script does not change after its run is recorded. The assembly files (`brackenfold/server.py`, `tarrowby/server.py`) change from chapter to chapter, so they are never the start of a recording.
-3. **The assembly files are plumbing.** Each tool module has plain functions and a `register(mcp)` function; the assembly file calls `register` for the tools a chapter has. The book says in one sentence what an assembly file does and does not print it.
-4. **Broken versions live only in demo scripts** (`ch02/server.py`, `ch04/value_error.py`, `ch07/orders_no_idempotency.py`, `ch10/wrong_mount.py`, `ch11/other_basket.py --no-guard`). The packages hold only the good version.
-5. **At most three frozen copies** of a changed file, under `chNN/end/`.
-6. **No `__init__.py`.** The packages are namespace packages; run modules with `python -m`, for example `uv run python -m brackenfold.server`.
-7. **Data is not code.** Descriptions, cases, thresholds, care notes and seed tables are YAML, Markdown or CSV.
-8. **Run-time files go to `.state/`**: the database `.state/store.db` (made by `uv run python -m brackenfold.seed --seed 7`), your own `usage.jsonl`, token storage, built wheels. Git ignores it.
-9. **Every Python file** starts with a three-line docstring (what it does / `Book: Chapter N, section N.M` / `Run: python …`), has at most 120 lines, and a printed region has at most 40 lines of at most 82 columns.
-10. **Keys only in `.env`.** `.env.example` lists the variable names. No key, and no default for one, appears in any file.
-11. **Every test runs offline** (stand-in model, replay, in-memory client), on every tag.
-12. **Line budget: 5,000 counted lines** (non-blank, non-comment lines of `.py` and `.sh`, tests and solutions included).
+Run the commands from the companion root. The chapter tag fixes the tool definitions and the request used for replay.
 
-## Plan notes (author only; removed at task H0)
+```sh
+git checkout ch01
+uv sync --frozen
+OFFLINE=1 uv run python -m ch01.first_tool
+```
 
-- **This folder is its own git repository** (`books/mcp/code/.git`, branch `main`, commits by `Eric W <eric@example.invalid>`, no remote). The main repository ignores the folder (`/.gitignore`: `books/mcp/code/`). Creating a remote or pushing needs the founder's approval. Each chapter ends with the tag `chNN`; task H0 checks every tag.
-- **For the author's recordings**: run from `books/mcp/code/` with `MCP_USAGE_FILE=/Users/eric/work/education/books/mcp/lab/usage.jsonl` (one ledger for the whole book), `MCP_ENV_FILE=/Users/eric/work/education/.env`, `MCP_CHAPTER=NN`, and `MCP_RECORD=1` for calls that must replay. The stop line `MCP_STOP_USD=24` is the default. Save the price page first (`docs/plans/book-mcp_author_task.md` section 2.3).
-- **Author tools** (in `books/mcp/lab/`, not in this repository, not counted): `count_lines.py` (exit 1 above 5,000), `check_headers.py`, `scan_traces.py`; later `make_trace.py`, `check_outputs.py`, `check_regions.py`.
-- The prototype gateway `books/mcp/lab/gateway.py` stays where it is for the spike reports; the book records only through `host/gateway.py`.
+This example reads a saved tool request, looks up the plant on the fictional shelf and replays the final reply. A missing recording identifies a mismatch with the saved request. The first installation may need network access to fetch Python packages. Replaying the completed lookup uses no provider key.

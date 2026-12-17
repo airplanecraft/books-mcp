@@ -17,17 +17,53 @@ def to_model_tool(tool: Tool, name: str) -> dict:
 # endregion
 
 
+RESULT_CHARS = 4096
+SHORTENED = "\n[Text shortened by the host.]"
+
+
+def structured_preview(data: object, limit: int) -> str:
+    full = json.dumps(data, ensure_ascii=False)
+    if len(full) <= limit:
+        return full
+    # Only a single list field can be projected without losing sibling fields.
+    omitted = '{"omitted_by_host": "Structured result too large. Narrow the request."}'
+    if isinstance(data, list):
+        rows, field = data, None
+    elif isinstance(data, dict) and len(data) == 1:
+        field, rows = next(iter(data.items()))
+        if not isinstance(rows, list):
+            return omitted
+    else:
+        return omitted
+    preview = {"partial": True, "total": len(rows), "rows": []}
+    if field is not None:
+        preview["field"] = field
+    remaining = limit - len(json.dumps(preview, ensure_ascii=False))
+    if remaining < 0:
+        return omitted
+    for row in rows:
+        size = len(json.dumps(row, ensure_ascii=False))
+        if preview["rows"]:
+            size += 2  # JSON's comma and space
+        if size > remaining:
+            break
+        preview["rows"].append(row)
+        remaining -= size
+    return json.dumps(preview, ensure_ascii=False)
+
+
 # region: result-text
 def result_text(result: CallToolResult) -> str:
-    """What the model reads back from one tool call."""
-    if result.structured_content is not None:  # ③ the data, once
-        text = json.dumps(result.structured_content, ensure_ascii=False)
-    else:
-        text = "\n".join(block.text for block in result.content
-                         if block.type == "text")
-    if result.is_error:  # ④ the model API has no error flag: say it
-        return "The tool failed: " + text
-    return text
+    """Limit the model-facing result, including the error label."""
+    prefix = "The tool failed: " if result.is_error else ""  # ④
+    limit = RESULT_CHARS - len(prefix)
+    if result.structured_content is not None:  # ③ one copy of the data
+        return prefix + structured_preview(result.structured_content, limit)
+    text = "\n".join(block.text for block in result.content
+                     if block.type == "text")
+    if len(text) > limit:
+        text = text[:limit - len(SHORTENED)] + SHORTENED
+    return prefix + text
 # endregion
 
 

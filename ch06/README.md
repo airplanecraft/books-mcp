@@ -19,3 +19,5 @@ Tarrowby Couriers is fictional, and so are its zones `BK1` to `BK9` and its cons
 Key output (recorded): `answer: Both are in stock at Millbeck: Rosemary (20) and Catmint (12).`
 
 Exercises: `solutions/ch06_ex1.yaml`, `solutions/ch06_ex2.yaml`, `solutions/ch06_ex3.py`; checked by `uv run pytest -q tests/test_solutions.py tests/test_ch06.py`.
+
+For the revised examples in the English edition, select `mcp-en-20261217-r1` and run `uv run pytest -q tests/test_ch06.py`. The original chapter tag reproduces the recorded runs.

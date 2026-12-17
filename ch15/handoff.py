@@ -5,6 +5,7 @@ Run: python -m ch15.handoff
 import asyncio
 import re
 import tempfile
+from uuid import uuid4
 from contextlib import AsyncExitStack
 from pathlib import Path
 
@@ -41,9 +42,10 @@ async def run():
     async with AsyncExitStack() as stack:
         box = await route(stack, customer)
         print("tools across both servers:", len(box.routes))
+        checkout_key = uuid4().hex  # one new checkout, reuse for its retries
         order = await box.clients["brackenfold"].call_tool("place_order", {
             "sku": "ROS-OFF", "store": "Millbeck", "quantity": 1,
-            "customer": "Edie Kettering", "order_key": "EK-DEMO"})
+            "customer": "Edie Kettering", "order_key": checkout_key})
         text = order.content[0].text
         number = re.search(r"\bO-\d+\b", text)
         if order.is_error or not number:

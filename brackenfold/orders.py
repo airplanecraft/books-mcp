@@ -9,11 +9,11 @@ from typing import Annotated
 from mcp.server import MCPServer
 from mcp.server.mcpserver import (AcceptedElicitation, Elicit, ElicitationResult,
                                   RequestStateSecurity, Resolve)
-from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel
 
-from brackenfold.reservations import Store, reserve_item
+from brackenfold.order_keys import prior_order, request_digest
+from brackenfold.reservations import Store, reserve_in
 from brackenfold.store import connect
 
 
@@ -40,27 +40,18 @@ def place_order(sku: str, store: Store, quantity: int, customer: str,
     """Order plants for delivery, once the customer has confirmed."""
     if not isinstance(answer, AcceptedElicitation):  # ② decline or cancel
         return f"No order placed: the customer chose {answer.action}."
-    with connect() as db:  # ③ claim the order key, once
-        db.execute("CREATE TABLE IF NOT EXISTS order_keys"
-                   " (key TEXT PRIMARY KEY, order_id TEXT)")
-        claimed = db.execute("INSERT OR IGNORE INTO order_keys VALUES (?, '')",
-                             (order_key,)).rowcount
-        earlier = db.execute("SELECT order_id FROM order_keys WHERE key = ?",
-                             (order_key,)).fetchone()[0]
-    if not claimed:
-        return f"Already placed: order key {order_key} is order {earlier}."
-    try:
-        order = reserve_item(sku, store, quantity, customer)  # ④ chapter 4
-    except ToolError:
-        with connect() as db:  # no order: free the key again
-            db.execute("DELETE FROM order_keys WHERE key = ?", (order_key,))
-        raise
     day = answer.data.deliver_on
+    digest = request_digest(sku, store, quantity, customer, day)
     with connect() as db:
+        db.execute("BEGIN IMMEDIATE")  # ③ serialize the check and the write
+        earlier = prior_order(db, order_key, digest)
+        if earlier is not None:
+            return f"Already placed: order key {order_key} is order {earlier}."
+        order = reserve_in(db, sku, store, quantity, customer)  # ④ same DB
         db.execute("UPDATE orders SET status = 'ordered', note = ? WHERE id = ?",
                    (f"deliver on {day}", order["order_id"]))
-        db.execute("UPDATE order_keys SET order_id = ? WHERE key = ?",
-                   (order["order_id"], order_key))
+        db.execute("INSERT INTO order_keys (key, order_id, digest)"
+                   " VALUES (?, ?, ?)", (order_key, order["order_id"], digest))
     return (f"Order {order['order_id']} placed: {quantity} x {sku} from {store},"
             f" delivery on {day}.")
 # endregion

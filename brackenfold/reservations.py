@@ -2,6 +2,7 @@
 Book: Chapter 4, section 4.1
 Run: python -m ch04.try_tools
 """
+import sqlite3
 from typing import Literal, TypedDict
 
 from mcp.server import MCPServer
@@ -29,23 +30,30 @@ def reserve_item(sku: str, store: Store, quantity: int,
                  customer: str) -> Order:
     """Hold plants on one store's shelf for a customer; a new order."""
     with connect() as db:
-        shelf = db.execute("SELECT units FROM stock WHERE sku = ? AND store = ?",
-                           (sku, store)).fetchone()
-        if shelf is None:
-            raise ToolError(f"No plant with SKU {sku!r}. "
-                            "Use search_plants to find SKUs.")
-        if not 1 <= quantity <= shelf["units"]:
-            raise ToolError(f"Only {shelf['units']} of {sku} at {store}; "
-                            f"cannot reserve {quantity}.")
-        last = db.execute("SELECT MAX(CAST(SUBSTR(id, 3) AS INTEGER))"
-                          " FROM orders").fetchone()[0]  # O-1008 -> 1008
-        order = Order(order_id=f"O-{last + 1}", customer=customer,
-                      sku=sku, quantity=quantity, store=store,
-                      status="reserved", note="")
-        db.execute("INSERT INTO orders VALUES (:order_id, :customer, :sku,"
-                   " :quantity, :store, :status, :note)", order)
-        db.execute("UPDATE stock SET units = units - ? WHERE sku = ?"
-                   " AND store = ?", (quantity, sku, store))
+        db.execute("BEGIN IMMEDIATE")
+        return reserve_in(db, sku, store, quantity, customer)
+
+
+def reserve_in(db: sqlite3.Connection, sku: str, store: Store,
+               quantity: int, customer: str) -> Order:
+    """Reserve stock inside the caller's write transaction."""
+    shelf = db.execute("SELECT units FROM stock WHERE sku = ? AND store = ?",
+                       (sku, store)).fetchone()
+    if shelf is None:
+        raise ToolError(f"No plant with SKU {sku!r}. "
+                        "Use search_plants to find SKUs.")
+    if not 1 <= quantity <= shelf["units"]:
+        raise ToolError(f"Only {shelf['units']} of {sku} at {store}; "
+                        f"cannot reserve {quantity}.")
+    last = db.execute("SELECT MAX(CAST(SUBSTR(id, 3) AS INTEGER))"
+                      " FROM orders").fetchone()[0]  # O-1008 -> 1008
+    order = Order(order_id=f"O-{last + 1}", customer=customer,
+                  sku=sku, quantity=quantity, store=store,
+                  status="reserved", note="")
+    db.execute("INSERT INTO orders VALUES (:order_id, :customer, :sku,"
+               " :quantity, :store, :status, :note)", order)
+    db.execute("UPDATE stock SET units = units - ? WHERE sku = ?"
+               " AND store = ?", (quantity, sku, store))
     return order
 # endregion
 

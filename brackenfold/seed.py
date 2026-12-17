@@ -7,9 +7,11 @@ Run: python -m brackenfold.seed --seed 7
 # customers and orders are fictional. Same seed, same database.
 import argparse
 import csv
+import os
 import random
 import sqlite3
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 DATA = Path(__file__).resolve().parent / "data"
 STORES = ["Harlow Road", "Millbeck"]
@@ -52,6 +54,20 @@ def build(path: Path, seed: int = 7) -> None:
                     chance.choice(STORES), chance.choice(STATUSES), ""))
     db.commit()
     db.close()
+
+
+def ensure(path: Path) -> None:
+    """Publish a complete seed once, even if two servers open a fresh shop."""
+    if path.exists():
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent) as folder:
+        ready = Path(folder) / "seed.db"
+        build(ready)
+        try:
+            os.link(ready, path)
+        except FileExistsError:
+            pass  # Another writer already published its complete database.
 
 
 if __name__ == "__main__":

@@ -39,15 +39,22 @@ class Toolbox:
         self.separator = separator
         self.routes: dict[str, tuple[Client, Tool]] = {}
         self.model_tools: list[dict] = []
+        self.owners: dict[str, str] = {}
         self.clients: dict[str, Client] = {}  # server name -> its client
 
     async def add(self, server: str, client: Client,
                   prefix: bool = True) -> None:
-        self.clients[server] = client
+        additions = {}
         for tool in await list_all_tools(client):
             name = server + self.separator + tool.name if prefix else tool.name
-            if name in self.routes:  # ① two servers, one name
-                raise ValueError(f"two tools are called {name!r}")
+            if name in self.routes or name in additions:  # ① ambiguous route
+                owner = self.owners.get(name, server)
+                raise ValueError(
+                    f"tool {name!r} listed by {owner!r} and {server!r}")
+            additions[name] = tool
+        self.clients[server] = client
+        for name, tool in additions.items():
+            self.owners[name] = server
             self.routes[name] = (client, tool)
             self.model_tools.append(to_model_tool(tool, name))
 

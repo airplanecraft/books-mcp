@@ -21,8 +21,7 @@ DB = Path(os.environ.get("BRACKENFOLD_DB", Path(__file__).resolve().parent.paren
 @contextmanager
 def connect() -> Iterator[sqlite3.Connection]:
     """Open the database for one tool call; commit on success, always close."""
-    if not DB.exists():
-        seed.build(DB, seed=7)  # first run: make the fictional shop
+    seed.ensure(DB)  # first run: make the fictional shop
     connection = sqlite3.connect(DB)
     connection.row_factory = sqlite3.Row  # a row reads like a dictionary
     try:
@@ -43,8 +42,7 @@ class Shop:
 @asynccontextmanager
 async def lifespan(server: MCPServer) -> AsyncIterator[Shop]:
     """Open the database when the server starts; close it when it stops."""
-    if not DB.exists():
-        seed.build(DB, seed=7)
+    seed.ensure(DB)
     db = sqlite3.connect(DB, check_same_thread=False)  # ① shared by threads
     db.row_factory = sqlite3.Row
     print("lifespan: database opened", file=sys.stderr, flush=True)  # ②
