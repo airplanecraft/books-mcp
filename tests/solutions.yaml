@@ -37,3 +37,12 @@ solutions:
   - path: solutions/ch04_ex3.py
     run: -m ch04.try_tools --server solutions.ch04_ex3
     expect: 'text: "Error executing tool get_stock"'
+  - path: solutions/ch05_ex1.py
+    run: -m solutions.ch05_ex1
+    expect: "Harlow Road: Monday to Saturday"
+  - path: solutions/ch05_ex2.py
+    run: -m solutions.ch05_ex2
+    expect: "to find up to 3 plants"
+  - path: solutions/ch05_ex3.py
+    run: -m solutions.ch05_ex3
+    expect: "HY in stock: ['HYD-MAC', 'HYD-PET']"
