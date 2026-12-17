@@ -1,0 +1,169 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are the assistant of Brackenfold Garden Supply, a garden shop with two stores, Harlow Road and Millbeck. Use the tools when they help; do not guess stock or order details. Keep answers short."
+   },
+   {
+    "role": "user",
+    "content": "I work at the Millbeck shop: set the stock of FER-HAR there to 12."
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_plants",
+     "description": "Search plants.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "default": "",
+        "title": "Query",
+        "type": "string"
+       },
+       "sun": {
+        "anyOf": [
+         {
+          "enum": [
+           "full sun",
+           "partial shade",
+           "full shade"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Sun"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "search_plantsArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_stock",
+     "description": "Get plant information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "title": "get_stockArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reserve_item",
+     "description": "Reserve an item.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer"
+      ],
+      "title": "reserve_itemArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_order",
+     "description": "Get order information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "order_id": {
+        "title": "Order Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "order_id"
+      ],
+      "title": "get_orderArguments"
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "b8264b2d-8dd5-4420-818a-26f503e3af10",
+  "object": "chat.completion",
+  "created": 1797409324,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I don't have a tool to set stock levels — I can only look up stock, search plants, reserve items, and check orders. You'd need to adjust that in the shop's inventory system directly.\n\nIs there something else I can help with, like checking current stock for FER-HAR at Millbeck?"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 656,
+   "completion_tokens": 64,
+   "total_tokens": 720,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 144
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

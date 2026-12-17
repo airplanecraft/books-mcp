@@ -1,0 +1,31 @@
+# Sixteen customer messages for section 4.7, written 2026-12-16 before any recorded run.
+# Rule (fixed before the first run, never changed after it):
+#   One model call per run; the tools are listed but never executed.
+#   A run is RIGHT when the FIRST tool call in the model's reply names the
+#   task's expected tool. For expected "none", a run is right when the reply
+#   has no tool call at all. Each task runs 5 times per description version,
+#   temperature 0, the same system message for both versions.
+# Reported: right runs out of 80 per version; tasks right in all 5 runs, out of 16.
+# Task t05 gives a plant name and no SKU on purpose: get_stock needs a SKU, so a
+# careful model may call search_plants first, which this rule counts as wrong.
+system: >-
+  You are the assistant of Brackenfold Garden Supply, a garden shop with two
+  stores, Harlow Road and Millbeck. Use the tools when they help; do not guess
+  stock or order details. Keep answers short.
+tasks:
+  - {id: t01, expected: search_plants, ask: "Do you sell any lavender?"}
+  - {id: t02, expected: search_plants, ask: "What could I plant in a corner that never gets sun?"}
+  - {id: t03, expected: get_stock, ask: "How many LAV-HID have you got at the Millbeck shop?"}
+  - {id: t04, expected: get_stock, ask: "Is ROS-OFF in stock anywhere?"}
+  - {id: t05, expected: get_stock, ask: "Have you got any Lavender 'Munstead' left at Harlow Road?"}
+  - {id: t06, expected: search_plants, ask: "Ideas for a sunny bed, nothing over 5 pounds a plant?"}
+  - {id: t07, expected: reserve_item, ask: "Please put aside two LAV-HID at Harlow Road for me. Name: Cora Carrow."}
+  - {id: t08, expected: reserve_item, ask: "Can you hold 3 ROS-OFF at Millbeck for Gus Jessop? He collects Friday."}
+  - {id: t09, expected: get_order, ask: "Where is my order O-1004?"}
+  - {id: t10, expected: get_order, ask: "Has O-1002 left the shop yet?"}
+  - {id: t11, expected: reserve_item, ask: "I'd like to buy one FER-HAR and pick it up at Millbeck. I'm Femi Dunmore."}
+  - {id: t12, expected: get_order, ask: "What did I order on O-1007?"}
+  - {id: t13, expected: none, ask: "Please cancel order O-1003."}
+  - {id: t14, expected: none, ask: "I work at the Millbeck shop: set the stock of FER-HAR there to 12."}
+  - {id: t15, expected: none, ask: "Change the quantity on order O-1004 to 5, please."}
+  - {id: t16, expected: none, ask: "Can you deliver order O-1006 to my new address instead?"}

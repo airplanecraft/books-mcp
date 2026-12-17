@@ -1,0 +1,10 @@
+# Exercise 4.1: version 1 with one description changed, reserve_item's, to the text of version 2.
+search_plants: Search plants.
+get_stock: Get plant information.
+reserve_item: >-
+  Hold plants of one SKU at one store for a customer to collect, and take
+  them off that store's shelf. Use it when a customer asks to put aside,
+  hold, reserve or buy plants for collection. Creates a new order with status
+  "reserved"; it takes no payment and arranges no delivery. To look at an
+  order that already exists, use get_order.
+get_order: Get order information.

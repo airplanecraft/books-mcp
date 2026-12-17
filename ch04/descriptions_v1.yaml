@@ -1,0 +1,7 @@
+# Version 1: short descriptions, alike, the kind people write first (section 4.7).
+# Written 2026-12-16 before any recorded run. Only the descriptions differ from
+# brackenfold/descriptions.yaml; names and input schemas are the same.
+search_plants: Search plants.
+get_stock: Get plant information.
+reserve_item: Reserve an item.
+get_order: Get order information.

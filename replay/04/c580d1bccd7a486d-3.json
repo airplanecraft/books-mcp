@@ -1,0 +1,180 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are the assistant of Brackenfold Garden Supply, a garden shop with two stores, Harlow Road and Millbeck. Use the tools when they help; do not guess stock or order details. Keep answers short."
+   },
+   {
+    "role": "user",
+    "content": "Has O-1002 left the shop yet?"
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_plants",
+     "description": "Search plants.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "default": "",
+        "title": "Query",
+        "type": "string"
+       },
+       "sun": {
+        "anyOf": [
+         {
+          "enum": [
+           "full sun",
+           "partial shade",
+           "full shade"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Sun"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "search_plantsArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_stock",
+     "description": "Get plant information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "title": "get_stockArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reserve_item",
+     "description": "Hold plants of one SKU at one store for a customer to collect, and take them off that store's shelf. Use it when a customer asks to put aside, hold, reserve or buy plants for collection. Creates a new order with status \"reserved\"; it takes no payment and arranges no delivery. To look at an order that already exists, use get_order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer"
+      ],
+      "title": "reserve_itemArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_order",
+     "description": "Get order information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "order_id": {
+        "title": "Order Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "order_id"
+      ],
+      "title": "get_orderArguments"
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "6f2762bb-b850-430c-99cf-a72cb1df112c",
+  "object": "chat.completion",
+  "created": 1797410121,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_00_YJNOOHuGj4hsoUvkd9UL8511",
+       "type": "function",
+       "function": {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"O-1002\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 717,
+   "completion_tokens": 41,
+   "total_tokens": 758,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 205
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

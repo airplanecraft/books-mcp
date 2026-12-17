@@ -1,0 +1,121 @@
+sku,name,sun,price
+LAV-HID,Lavender 'Hidcote',full sun,6.50
+LAV-MUN,Lavender 'Munstead',full sun,6.00
+ROS-OFF,Rosemary,full sun,5.50
+FER-HAR,"Fern, hart's-tongue",full shade,7.00
+THY-COM,Common thyme,full sun,3.50
+SAG-COM,Common sage,full sun,4.00
+MIN-SPE,Spearmint,partial shade,3.50
+OREG-CO,Oregano,full sun,3.50
+CHI-VES,Chives,full sun,3.00
+PAR-FLA,Flat-leaf parsley,partial shade,3.00
+BAS-SWE,Sweet basil,full sun,2.50
+COR-IAN,Coriander,partial shade,2.50
+DIL-L01,Dill,full sun,2.50
+FEN-BRO,Bronze fennel,full sun,4.50
+LEM-BAL,Lemon balm,partial shade,3.50
+CAT-MIN,Catmint,full sun,5.00
+HOS-SUM,Hosta 'Sum and Substance',full shade,12.00
+HOS-FRA,Hosta 'Francee',full shade,9.50
+HEU-PAL,Heuchera 'Palace Purple',partial shade,8.50
+HEL-NIG,Christmas rose,partial shade,11.00
+HEL-ORI,Lenten rose,partial shade,10.50
+FOX-COM,Common foxglove,partial shade,4.50
+AST-RAL,Astilbe,partial shade,7.50
+BRU-JAC,Brunnera 'Jack Frost',full shade,9.00
+EPI-RUB,Barrenwort,full shade,8.00
+GER-ROZ,Cranesbill 'Rozanne',full sun,9.00
+GER-MAC,Bigroot cranesbill,partial shade,6.50
+SAL-CAR,Salvia 'Caradonna',full sun,7.50
+ECH-PUR,Purple coneflower,full sun,7.00
+RUD-GOL,Black-eyed Susan,full sun,6.50
+ACH-MIL,Yarrow,full sun,5.50
+SED-AUT,Stonecrop 'Autumn Joy',full sun,6.00
+PEN-RUS,Penstemon,full sun,6.50
+KNA-MAC,Knautia,full sun,6.50
+VER-BON,Tall verbena,full sun,5.50
+SCA-BIO,Pincushion flower,full sun,6.00
+LUP-RUS,Lupin,full sun,6.50
+DEL-ELA,Delphinium,full sun,8.50
+PEO-SAR,Peony 'Sarah Bernhardt',full sun,14.00
+IRI-SIB,Siberian iris,full sun,7.00
+HEM-STE,Daylily 'Stella de Oro',full sun,7.50
+AGA-BLU,African lily,full sun,9.50
+CRO-LUC,Montbretia 'Lucifer',full sun,6.00
+ALC-MOL,Lady's mantle,partial shade,5.50
+PUL-OFF,Lungwort,full shade,6.50
+LAM-WHI,Spotted deadnettle,full shade,5.00
+VIN-MIN,Lesser periwinkle,full shade,4.50
+PAC-TER,Japanese spurge,full shade,5.50
+LIR-MUS,Lilyturf,partial shade,7.00
+POL-SET,Soft shield fern,full shade,9.00
+DRY-FIL,Male fern,full shade,8.00
+ATH-NIP,Japanese painted fern,full shade,10.00
+ADI-PED,Northern maidenhair fern,full shade,11.00
+CAR-EVE,Sedge 'Evergold',partial shade,6.50
+HAK-AUR,Japanese forest grass,partial shade,10.50
+STI-TEN,Mexican feather grass,full sun,6.50
+MIS-ZEB,Zebra grass,full sun,11.50
+PEN-HAM,Fountain grass,full sun,8.50
+FES-GLA,Blue fescue,full sun,4.50
+CLE-MON,Clematis montana,partial shade,13.00
+CLE-NEL,Clematis 'Nelly Moser',partial shade,13.50
+LON-PER,Honeysuckle,partial shade,11.00
+JAS-OFF,Common jasmine,full sun,12.00
+HED-HEL,Common ivy,full shade,5.00
+HYD-PET,Climbing hydrangea,full shade,16.00
+WIS-SIN,Chinese wisteria,full sun,22.00
+ROS-ICE,Rose 'Iceberg',full sun,15.00
+ROS-GER,Rose 'Gertrude Jekyll',full sun,17.50
+ROS-NEW,Rose 'New Dawn',full sun,16.50
+BUX-SEM,Box,partial shade,8.00
+ILE-AQU,Holly,partial shade,14.50
+TAX-BAC,Yew,full shade,18.00
+LAU-NOB,Bay laurel,full sun,16.00
+PHO-RED,Photinia 'Red Robin',full sun,15.50
+CHO-TER,Mexican orange blossom,full sun,14.00
+VIB-TIN,Laurustinus,partial shade,13.00
+SKI-JAP,Skimmia,full shade,12.50
+PIE-JAP,Pieris 'Forest Flame',partial shade,15.00
+CAM-JAP,Camellia,partial shade,18.50
+RHO-YAK,Rhododendron,partial shade,19.00
+AZA-JAP,Japanese azalea,partial shade,12.00
+HYD-MAC,Mophead hydrangea,partial shade,14.00
+HYD-ANN,Hydrangea 'Annabelle',partial shade,14.50
+BUD-DAV,Butterfly bush,full sun,11.00
+PHI-COR,Mock orange,full sun,12.50
+SYR-VUL,Common lilac,full sun,19.50
+FUC-MAG,Hardy fuchsia,partial shade,7.50
+HEB-PIN,Hebe 'Pink Elephant',full sun,9.50
+CIS-PUR,Rock rose,full sun,9.00
+CEA-CON,Californian lilac,full sun,17.00
+ACE-PAL,Japanese maple,partial shade,29.00
+AME-LAM,Snowy mespilus,full sun,26.00
+MAL-EVE,Crab apple 'Evereste',full sun,32.00
+BET-JAC,Himalayan birch,full sun,35.00
+SOR-AUC,Rowan,full sun,27.00
+APP-COX,Apple 'Cox's Orange Pippin',full sun,24.00
+PEA-CON,Pear 'Conference',full sun,24.00
+PLU-VIC,Plum 'Victoria',full sun,25.00
+CHE-STE,Cherry 'Stella',full sun,26.00
+FIG-BRO,Fig 'Brown Turkey',full sun,21.00
+BLU-BLU,Blueberry 'Bluecrop',full sun,11.50
+RAS-AUT,Raspberry 'Autumn Bliss',full sun,4.00
+STR-ELS,Strawberry 'Elsanta',full sun,2.50
+RHU-TIM,Rhubarb 'Timperley Early',partial shade,9.00
+TOM-GAR,Tomato 'Gardener's Delight',full sun,2.00
+COU-DEF,Courgette 'Defender',full sun,2.00
+SWE-PEA,Sweet pea,full sun,2.50
+NAS-TUR,Nasturtium,full sun,2.00
+MAR-FRE,French marigold,full sun,2.00
+COS-SEN,Cosmos,full sun,2.50
+SUN-GIA,Giant sunflower,full sun,2.50
+BEG-TUB,Tuberous begonia,partial shade,3.50
+IMP-WAL,Busy Lizzie,full shade,2.50
+PEL-ZON,Geranium (pelargonium),full sun,3.00
+PET-SUR,Petunia,full sun,2.50
+LOB-ERI,Trailing lobelia,partial shade,2.00
+VIO-WIT,Winter pansy,partial shade,2.00
+CYC-HED,Hardy cyclamen,full shade,4.50
+SNO-COM,Snowdrop,partial shade,3.00
+BLU-ENG,English bluebell,full shade,3.50

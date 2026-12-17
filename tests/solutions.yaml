@@ -28,3 +28,12 @@ solutions:
   - path: solutions/ch03_ex3.py
     run: -m solutions.ch03_ex3
     expect: "lines on the wire: 2"
+  - path: solutions/ch04_ex1.py
+    run: -m solutions.ch04_ex1
+    expect: "model calls: 80"
+  - path: solutions/ch04_ex2.py
+    run: -m solutions.ch04_ex2
+    expect: "right runs: v1 80/80, v2 79/80"
+  - path: solutions/ch04_ex3.py
+    run: -m ch04.try_tools --server solutions.ch04_ex3
+    expect: 'text: "Error executing tool get_stock"'

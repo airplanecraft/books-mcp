@@ -1,0 +1,180 @@
+{
+ "request": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are the assistant of Brackenfold Garden Supply, a garden shop with two stores, Harlow Road and Millbeck. Use the tools when they help; do not guess stock or order details. Keep answers short."
+   },
+   {
+    "role": "user",
+    "content": "Can you hold 3 ROS-OFF at Millbeck for Gus Jessop? He collects Friday."
+   }
+  ],
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "thinking": {
+   "type": "disabled"
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_plants",
+     "description": "Search plants.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "default": "",
+        "title": "Query",
+        "type": "string"
+       },
+       "sun": {
+        "anyOf": [
+         {
+          "enum": [
+           "full sun",
+           "partial shade",
+           "full shade"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Sun"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "search_plantsArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_stock",
+     "description": "Get plant information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "title": "get_stockArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reserve_item",
+     "description": "Reserve an item.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "title": "Sku",
+        "type": "string"
+       },
+       "store": {
+        "enum": [
+         "Harlow Road",
+         "Millbeck"
+        ],
+        "title": "Store",
+        "type": "string"
+       },
+       "quantity": {
+        "title": "Quantity",
+        "type": "integer"
+       },
+       "customer": {
+        "title": "Customer",
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "store",
+       "quantity",
+       "customer"
+      ],
+      "title": "reserve_itemArguments"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_order",
+     "description": "Get order information.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "order_id": {
+        "title": "Order Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "order_id"
+      ],
+      "title": "get_orderArguments"
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "4cf4a117-18c8-43ea-9c1f-dd30e3fe1f0c",
+  "object": "chat.completion",
+  "created": 1797409109,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I'll look up the ROS-OFF plant and check Millbeck stock.",
+     "tool_calls": [
+      {
+       "index": 0,
+       "id": "call_00_xbX4mMlqYPSKZC2PJpvF1790",
+       "type": "function",
+       "function": {
+        "name": "search_plants",
+        "arguments": "{\"query\": \"ROS-OFF\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 655,
+   "completion_tokens": 54,
+   "total_tokens": 709,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 271
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+ }
+}

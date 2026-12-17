@@ -27,26 +27,40 @@ def request_key(body: dict) -> str:
 # endregion
 
 
-def _path(body: dict) -> Path:
+_seen: dict[tuple[str, str], int] = {}  # (save or load, key) -> times in this process
+
+
+def _path(body: dict, kind: str) -> Path:
+    """The n-th identical request in one process (repeated runs, chapter 4) gets key-n."""
+    key = request_key(body)
+    _seen[kind, key] = _seen.get((kind, key), 0) + 1
+    suffix = "" if _seen[kind, key] == 1 else f"-{_seen[kind, key]}"
     folder = os.environ.get("MCP_CHAPTER", "misc")
-    return replay_dir() / folder / f"{request_key(body)}.json"
+    return replay_dir() / folder / f"{key}{suffix}.json"
 
 
 def save(body: dict, response: dict) -> Path:
     """Keep a real reply (MCP_RECORD=1) next to the request that produced it."""
-    path = _path(body)
+    path = _path(body, "save")
     path.parent.mkdir(parents=True, exist_ok=True)
     record = {"request": body, "response": response}
     path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
 
+def _anywhere(path: Path) -> Path:
+    """Without MCP_CHAPTER, look in every chapter's folder of replay/."""
+    if path.exists() or "MCP_CHAPTER" in os.environ:
+        return path
+    found = sorted(replay_dir().glob(f"*/{path.name}"))
+    return found[0] if found else path
+
+
 def load(body: dict) -> dict:
     """The recorded reply for this exact request, or ReplayMissing."""
-    path = _path(body)
-    if not path.exists() and "MCP_CHAPTER" not in os.environ:
-        found = sorted(replay_dir().glob(f"*/{path.name}"))  # any chapter's folder
-        path = found[0] if found else path
+    path = _anywhere(_path(body, "load"))
+    if not path.exists() and "-" in path.stem:  # asked more often than recorded
+        path = _anywhere(path.with_name(path.stem.split("-")[0] + ".json"))
     if not path.exists():
         raise ReplayMissing(f"no recording for this request ({path.name}); run it once with a key")
     return json.loads(path.read_text(encoding="utf-8"))["response"]
