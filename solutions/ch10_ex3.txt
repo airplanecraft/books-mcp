@@ -1,0 +1,8 @@
+# Exercise 10.3: add this case to ch10/probe.sh, just above the line "  alice|sam) ...", then run
+#   sh ch10/probe.sh step-up
+# It does by hand what OAuthClientProvider did in section 10.6: read the scope from the 403,
+# ask for a new token with the old scopes and the new one, and try once more.
+  step-up) for WHO in sam alice; do T=$(token $WHO catalog:read $URL)
+      NEED=$(CUT=99999 call $T update_stock "$STOCK" | sed -n 's/.*insufficient_scope", scope="\([^"]*\)".*/\1/p')
+      printf "$WHO: 403 asks for $NEED; new token, again: "
+      T=$(token $WHO "catalog:read $NEED" $URL); call $T update_stock "$STOCK"; done;;

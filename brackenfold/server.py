@@ -14,21 +14,22 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver import RequestStateSecurity
 
 from brackenfold import (baskets, exports, links, orders, prompts, reservations,
-                         resources, store, tools)
+                         resources, staff, store, tools)
 
 DESCRIPTIONS = Path(__file__).resolve().parent / "descriptions.yaml"
 
 
 def build(descriptions: Path = DESCRIPTIONS,
-          security: RequestStateSecurity | None = None) -> MCPServer:
-    """The server with its tools (eight from chapter 8), the care notes and the seasonal plan."""
+          security: RequestStateSecurity | None = None, **auth) -> MCPServer:
+    """The server with its tools (nine from chapter 10), the care notes and the seasonal plan."""
     text = yaml.safe_load(descriptions.read_text(encoding="utf-8"))
     # The SDK keeps the first tool registered under a name: chapter 5's search_plants
     # (with links) goes first, so tools.register() adds only get_stock and the order
     # of the tool list stays as in chapter 4.
     mcp = MCPServer("brackenfold", warn_on_duplicate_tools=False,
                     request_state_security=security or orders.state_security(),
-                    lifespan=store.lifespan)  # chapter 8: one database for the server's life
+                    lifespan=store.lifespan,  # chapter 8: one database for the server's life
+                    **auth)  # chapter 10: token_verifier and auth (brackenfold/auth.py)
     links.register(mcp, text)
     tools.register(mcp, text)
     reservations.register(mcp, text)
@@ -36,6 +37,7 @@ def build(descriptions: Path = DESCRIPTIONS,
     baskets.register(mcp)  # chapter 8: a basket handle
     exports.register(mcp)  # chapter 8: progress and cancelling
     # chapter 9: brackenfold/http.py runs this same server over HTTP
+    staff.register(mcp)  # chapter 10: update_stock, for staff (brackenfold/scopes.py)
     resources.register(mcp)
     prompts.register(mcp)
     return mcp

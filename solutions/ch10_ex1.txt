@@ -1,0 +1,5 @@
+# Exercise 10.1: add this case to ch10/probe.sh, just above the line "  alice|sam) ...", then run
+#   AUTHSERVER_TTL=5 sh ch10/probe.sh expired
+# The issuer reads AUTHSERVER_TTL (authserver/config.py), so its tokens live 5 seconds.
+  expired) A=$(token alice catalog:read $URL); claims $A; sleep 6
+    printf "after 6 s, alice get_stock: "; call $A get_stock $ROSE;;

@@ -81,5 +81,7 @@ solutions:
     run: -m ch08.session cancel --server solutions.ch08_ex2
     expect: "server log: after the cancel: removed .state/orders.csv"
   - path: solutions/ch08_ex3.yaml
+    tools: 8  # the shop's tools when it was recorded
+    tag: ch08
     run: -m ch08.carry solutions/ch08_ex3.yaml
     expect: "x1  "
